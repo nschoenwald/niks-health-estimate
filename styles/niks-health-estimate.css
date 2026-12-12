@@ -1,0 +1,229 @@
+/* Settings windows of Nik's Health Estimate */
+
+.niks-health-estimate.form {
+    &:not(.minimized) {
+        min-width: 560px;
+        min-height: 520px;
+    }
+
+    input[type="number"] {
+        text-align: center;
+    }
+
+    range-picker[name="outlineIntensity"] {
+        flex: 2;
+    }
+}
+
+/* ---- Estimation Settings ---- */
+
+#niks-health-estimate-estimation-form {
+    .window-content {
+        display: grid;
+        grid-template-columns: 1fr 3fr;
+        grid-template-rows: 1fr auto;
+    }
+
+    footer {
+        grid-column: span 2;
+        align-content: end;
+    }
+
+    [data-application-part="form"] {
+        overflow: hidden auto;
+    }
+
+    .estimation-buttons {
+        margin-bottom: 0.5em;
+
+        button:disabled {
+            cursor: default;
+            opacity: 0.5;
+        }
+    }
+
+    .estimation-types {
+        td {
+            padding: 0;
+
+            &:has(input[type="number"]) {
+                width: 3rem;
+            }
+        }
+
+        input {
+            border: none;
+            background: none;
+
+            &:focus {
+                clip-path: inset(1px 1px -15px 1px);
+            }
+        }
+
+        th:first-of-type {
+            padding-left: 3px;
+            text-align: left;
+        }
+
+        .add-cell,
+        .delete-cell {
+            padding-left: 1rem;
+            text-align: center;
+        }
+    }
+}
+
+/* ---- Style Settings ---- */
+
+#niks-health-estimate-style-form {
+    .form-group.gradient > span {
+        padding-left: 0.5rem;
+    }
+
+    .gradient-settings {
+        display: flex;
+        flex: 0 0 auto;
+        align-items: center;
+        justify-content: center;
+        margin-left: 10px;
+        padding-top: 7px;
+    }
+
+    .gradient-example {
+        display: flex;
+        height: 30px;
+        margin: 15px 0 -30px;
+
+        > span {
+            flex: 1;
+        }
+    }
+
+    .gradient-controls {
+        margin-bottom: 7px;
+    }
+
+    .estimate-sample {
+        display: flex;
+        justify-content: center;
+        gap: 0.5em;
+
+        > span {
+            color: var(--nhe-color);
+            text-shadow:
+                -1px -1px 1px var(--nhe-outline),
+                0 -1px 1px var(--nhe-outline),
+                1px -1px 1px var(--nhe-outline),
+                1px 0 1px var(--nhe-outline),
+                1px 1px 1px var(--nhe-outline),
+                0 1px 1px var(--nhe-outline),
+                -1px 1px 1px var(--nhe-outline),
+                -1px 0 1px var(--nhe-outline);
+        }
+
+        .dead {
+            --nhe-color: var(--nhe-dead);
+            --nhe-outline: var(--nhe-dead-outline);
+        }
+
+        .estimate {
+            animation: nhe-estimate-sample 4s infinite;
+        }
+    }
+}
+
+/* Registered as colors, so the animation blends them */
+@property --nhe-color {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: white;
+}
+
+@property --nhe-outline {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: black;
+}
+
+@keyframes nhe-estimate-sample {
+    0% { --nhe-color: var(--nhe-frame-0); --nhe-outline: var(--nhe-frame-0-outline); }
+    20% { --nhe-color: var(--nhe-frame-1); --nhe-outline: var(--nhe-frame-1-outline); }
+    40% { --nhe-color: var(--nhe-frame-2); --nhe-outline: var(--nhe-frame-2-outline); }
+    60% { --nhe-color: var(--nhe-frame-3); --nhe-outline: var(--nhe-frame-3-outline); }
+    80% { --nhe-color: var(--nhe-frame-4); --nhe-outline: var(--nhe-frame-4-outline); }
+    100% { --nhe-color: var(--nhe-frame-5); --nhe-outline: var(--nhe-frame-5-outline); }
+}
+
+/* Gradient editor (Grapick) */
+#niks-health-estimate-style-form {
+    .grp-preview {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        cursor: crosshair;
+        background-image: none !important;
+    }
+
+    .grp-handler {
+        width: 4px;
+        height: 100%;
+        margin-left: -2px;
+        user-select: none;
+    }
+
+    .grp-handler-close {
+        width: 15px;
+        height: 15px;
+        margin-left: -5px;
+        border-radius: 100%;
+        background-color: #fff;
+        box-shadow: 0 2px 10px rgb(0 0 0 / 25%);
+        color: rgb(0 0 0 / 60%);
+        font-size: 21px;
+        line-height: 10px;
+        text-align: center;
+        cursor: pointer;
+    }
+
+    .grp-handler-close-c {
+        position: absolute;
+        top: -17px;
+    }
+
+    .grp-handler-drag {
+        width: 100%;
+        height: 100%;
+        background-color: rgb(0 0 0 / 50%);
+        cursor: col-resize;
+    }
+
+    .grp-handler-selected .grp-handler-drag {
+        background-color: rgb(255 255 255 / 50%);
+    }
+
+    .grp-handler-cp-c {
+        display: none;
+    }
+
+    .grp-handler-selected .grp-handler-cp-c {
+        display: block;
+    }
+
+    .grp-handler-cp-wrap {
+        width: 15px;
+        height: 15px;
+        margin-left: -6px;
+        border: 3px solid #fff;
+        border-radius: 100%;
+        box-shadow: 0 2px 10px rgb(0 0 0 / 25%);
+        overflow: hidden;
+        cursor: pointer;
+
+        input[type="color"] {
+            opacity: 0;
+            cursor: pointer;
+        }
+    }
+}

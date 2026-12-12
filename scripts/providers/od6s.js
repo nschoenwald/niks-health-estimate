@@ -1,0 +1,62 @@
+import EstimationProvider from "./templates/Base.js";
+
+export default class od6sEstimationProvider extends EstimationProvider {
+	estimations = [
+		...this.estimations,
+		{
+			name: "Vehicles",
+			estimates: [
+				{ value: 0, label: _loc("NHE.core.estimates.vehicles.0") },
+				{ value: 20, label: _loc("NHE.core.estimates.vehicles.1") },
+				{ value: 40, label: _loc("NHE.core.estimates.vehicles.2") },
+				{ value: 60, label: _loc("NHE.core.estimates.vehicles.3") },
+				{ value: 80, label: _loc("NHE.core.estimates.vehicles.4") },
+				{ value: 100, label: _loc("NHE.core.estimates.vehicles.5") },
+			],
+			actorTypes: ["vehicle", "starship"]
+		},
+	];
+
+	filteredTypes = ["container"];
+
+	vehicleConfig = true;
+
+	vehicleTypes = ["starship", "vehicle"];
+
+	fraction(token) {
+		const type = token.actor.type;
+		switch (type) {
+			case "npc":
+			case "creature":
+			case "character": {
+				const od6swounds = token.actor.system.wounds.value;
+				return 1 - (od6swounds / 6);
+			}
+			case "vehicle":
+			case "starship": {
+				const od6sdamagestring = token.actor.system.damage.value;
+				let od6sdamage;
+				switch (od6sdamagestring) {
+					case "OD6S.DAMAGE_NONE":
+						od6sdamage = 0;
+						break;
+					case "OD6S.DAMAGE_VERY_LIGHT":
+						od6sdamage = 1;
+						break;
+					case "OD6S.DAMAGE_LIGHT":
+						od6sdamage = 2;
+						break;
+					case "OD6S.DAMAGE_HEAVY":
+						od6sdamage = 3;
+						break;
+					case "OD6S.DAMAGE_SEVERE":
+						od6sdamage = 4;
+						break;
+					case "OD6S.DAMAGE_DESTROYED":
+						od6sdamage = 5;
+				}
+				return 1 - (od6sdamage / 5);
+			}
+		}
+	}
+}

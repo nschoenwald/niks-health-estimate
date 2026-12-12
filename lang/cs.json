@@ -1,0 +1,294 @@
+{
+    "NHE": {
+        "SETTINGS": {
+            "display": {
+                "name": "Zobrazit odhady",
+                "options": {
+                    "default": "Při najetí myší",
+                    "always": "Vždy zobrazit",
+                    "nameplate": "Barevná jména",
+                    "disabled": "Nikdy nezobrazovat"
+                }
+            }
+        },
+        "core": {
+            "sample": "Vzorek",
+            "custom": {
+                "FractionHP": {
+                    "name": "Datová cesta k atributu Kondice",
+                    "hint": "Váš systém může používat jinou datovou cestu. Pokud se odhad nezobrazuje správně, vložte cestu ke správnému atributu."
+                },
+                "FractionMath": {
+                    "name": "Rovnice pro zlomky",
+                    "hint": "Kondice ve vašem systému může být odlišná od výchozího nastavení. Vyberte rovnici použitou k odhadu podílu zdraví.",
+                    "choices": {
+                        "0": "(Aktuální kondice)/(Maximální kondice)",
+                        "1": "(Maximální - Aktuální kondice)/(Maximální kondice)"
+                    }
+                }
+            },
+            "estimates": {
+                "plural": "Odhady",
+                "worst": "Nejhorší",
+                "best": "Nejlepší",
+                "states": {
+                    "0": "Bezvědomí",
+                    "1": "Blízko smrti",
+                    "2": "Těžce zraněný",
+                    "3": "Zraněný",
+                    "4": "Lehce zraněný",
+                    "5": "Nezraněný"
+                },
+                "vehicles": {
+                    "0": "Zničený",
+                    "1": "Hořící",
+                    "2": "Kouřící",
+                    "3": "Otlučený",
+                    "4": "Poškrábaný",
+                    "5": "Neporušený"
+                },
+                "thresholds": {
+                    "0": "Zničený",
+                    "1": "Zlomený",
+                    "2": "Plně funkční"
+                }
+            },
+            "estimationSettings": {
+                "title": "Nastavení odhadů",
+                "AddEstimate": "Přidat Odhad",
+                "addTable": "Přidat tabulku",
+                "newTable": "Nová tabulka",
+                "default": "Výchozí",
+                "deleteTable": "Smazat tabulku",
+                "actorTypes": "Typy postav",
+                "estimate": "Odhad",
+                "statusEffects": "Efekty statusu",
+                "prioDecrease": "Snížení priority",
+                "prioIncrease": "Zvýšení priority",
+                "ignoreColor": {
+                    "name": "Ignorovat barvu",
+                    "hint": "Ignoruje barvy z této tabulky a použije barvy z další platné tabulky pro token. Toto je určeno pro podmínky, které by měly mít přednost před odhadem, ale přesto by měly odrážet barvevné schéma tohoto odhadu."
+                }
+            },
+            "keybinds": {
+                "markDead": {
+                    "name": "Označit jako Mrtvého",
+                    "hint": "Označí všechny vybrané tokeny za mrtvé. Pokud všechny vybrané tokeny jsi mrtvé jsou, budou obnoveny jako živé."
+                },
+                "dontMarkDead": {
+                    "name": "Neoznačovat za mrtvého",
+                    "hint": "Umožňuje, aby se NPC nezobrazovala jako mrtvá, když její odhad dosáhne 0. To je užitečné pouze v případě, že používáte nastavení {setting}."
+                },
+                "hideEstimates": {
+                    "name": "Skryj Odhady před hráči",
+                    "hint": "Skryté odhady budou zobrazeny s hvězdičkou (*) pro GM."
+                }
+            },
+            "combatOnly": {
+                "name": "Zobraz pouze v Boji",
+                "hint": "Zobrazí odhady pouze, je-li aktivní Boj."
+            },
+            "showDescription": {
+                "name": "Zobraz Odhady: Uživatel",
+                "hint": "Zobrazí odhady pro následující uživatele.",
+                "choices": {
+                    "all": "Vše",
+                    "GM": "Vypravěč (GM)",
+                    "Players": "Hráči",
+                    "NPC": "Ne-hráčské postavy (NPC)",
+                    "PC": "Hráčské postavy"
+                }
+            },
+            "showDescriptionTokenType": {
+                "name": "Zobraz Odhady: Tokeny",
+                "hint": "Zobrazí odhady následujících tokenů."
+            },
+            "deathState": {
+                "name": "Stav Mrtvý v Podmínce",
+                "hint1": "Zobrazí token jak je definováno v {setting} nastavení, pokud je dotčen některou z podmínek, které používají ikon nastavených v {setting2} nastavení.",
+                "hint2": "Zobrazí token jak je definováno v {setting} nastavení, když byl označen v boji jako Poražený."
+            },
+            "deathStateName": {
+                "name": "Jméno stavu Smrt",
+                "hint": "Popis, zobrazený pokud je token mrtev.",
+                "default": "Smrt"
+            },
+            "deathMarker": {
+                "name": "Označení smrti",
+                "hint": "Cesta ke stavové ikoně, která označí mrtvý token."
+            },
+            "tooltipPosition": {
+                "name": "Výšková pozice nápovědy",
+                "hint": "Přesune výšku nápovědy k zabránění konfliktu s Odhady, když je vykreslováno na vrcholku tokenu.",
+                "options": {
+                    "left": "Vlevo",
+                    "default": "Výchozí (beze změny)",
+                    "right": "Vpravo"
+                }
+            },
+            "NPCsJustDie": {
+                "name": "NPC prostě zemřou",
+                "hint": "NPS se zobrazí jako Mrtvé, když dosáhnou svého posledního stádia zdraví."
+            },
+            "addTemp": {
+                "name": "Přidá Dočasné zdraví",
+                "hint": "Zahrne dočasné body zdraví do kalkulace, jaký popis zobrazit."
+            },
+            "breakOnZeroMaxHP": {
+                "name": "Skryje Odhady pro token",
+                "hint": "Užitečné pro objekty s tokeny.",
+                "options": {
+                    "none": "Neskrývat odhady",
+                    "zero": "s 0 Max HP",
+                    "one": "s 1 Max HP",
+                    "zeroOrOne": "s 0 nebo 1 Max HP"
+                }
+            },
+            "menuSettings": {
+                "behaviorSettings": {
+                    "name": "Nastavení chování",
+                    "plural": "Nastavení chování"
+                },
+                "styleSettings": {
+                    "name": "Nastavení stylu",
+                    "plural": "Nastavení stylu"
+                },
+                "fontSize": {
+                    "name": "Velikost písma",
+                    "hint": "Akceptuje každou platnou vlastnost pro CSS velikost písma"
+                },
+                "useColor": {
+                    "name": "Použití barvy",
+                    "hint": "Odhad bude zobrazen v černé a bílé."
+                },
+                "smoothGradient": {
+                    "name": "Hladký přechod",
+                    "hint": "S tímto nastavením vypnutým se barva změní pouze, když je dosaženo dalšího popisu. Se zapnutým bude odrážet zdraví procentuálně."
+                },
+                "deadColor": {
+                    "name": "Barva mrtvých tokenů"
+                },
+                "outline": {
+                    "name": "Kontura",
+                    "darken": "Ztmavit",
+                    "brighten": "Zesvětlit"
+                },
+                "position": {
+                    "name": "Pozice",
+                    "hint": "Pozice je nastavena relativně k rámu tokenu. Záporné hodnoty ji posouvají výš, kladné níž.",
+                    "top": "Nahoře",
+                    "middle": "Ve středu",
+                    "bottom": "Dole"
+                },
+                "position2": {
+                    "name": "Umístění",
+                    "hint": "Poloha vzhledem k rámu tokenu."
+                },
+                "scaleToGridSize": {
+                    "name": "Měřítko Odhadů podle velikosti mřížky",
+                    "hint": "Škáluje odhad na základě velikosti mřížky."
+                },
+                "gridSize": {
+                    "name": "Velikost základní mřížky",
+                    "hint": "Výchozí velikost mřížky pro změnu měřítka. Hodí se pro balíčky map, které používají různé velikosti mřížky."
+                },
+                "scaleToTokenSize": {
+                    "name": "Měřítko velikosti tokenu",
+                    "hint": "Měřit odhady na základě šířky tokenu."
+                },
+                "scaleToZoom": {
+                    "name": "Měřítko Odhadů pro zvětšení",
+                    "hint": "Škáluje odhad na základě vzdálenosti přiblížení."
+                }
+            }
+        },
+        "notifications": {
+            "terms": {
+                "shown": {
+                    "singular": "zobrazeno"
+                },
+                "hidden": {
+                    "singular": "skryto"
+                }
+            },
+            "toggleEstimate": "Odhad zdraví {tokenName} je {term} od hráčů."
+        },
+        "custom-system-builder": {
+            "FractionHP": {
+                "hint": "Toto bude zřejmě {dataPath1} nebo {dataPath2}."
+            },
+            "tempHP": {
+                "name": "Datová cesta k atributu Dočasné kondice",
+                "hint": "Ponechte prázdné, pokud systém nemá nebo pokud je nechcete přidávat do Odhadů."
+            }
+        },
+        "cyberpunk-red-core": {
+            "unorganics": {
+                "4": "Nedotčený",
+                "3": "Provozuschopný",
+                "2": "Poruchový",
+                "0": "Vypnutý"
+            }
+        },
+        "cyphersystem": {
+            "impaired": {
+                "name": "Úroveň zdraví pro poškozené postavy",
+                "hint": "Nastavuje maximální úroveň zdraví (aktuální / maximální, zlomek 0,0 - 1,0), která může být hlášena pro postavu, která je poškozena na \"Death Track\""
+            },
+            "debilitated": {
+                "name": "Úroveň zdraví pro oslabené postavy",
+                "hint": "Nastavuje maximální úroveň zdraví (aktuální / maximální, zlomek 0,0 - 1,0), kterou lze nahlásit u postavy, který je oslabena na \"Death Track\""
+            }
+        },
+        "draw-steel": {
+            "hideObjectHP": {
+                "name": "Skrýt odhady objektů",
+                "hint": "Skryje odhady u objektů."
+            }
+        },
+        "PF1": {
+            "addNonlethal": {
+                "name": "Použít ne-smrtící poškození",
+                "hint": "Pokud povoleno nesmrtící poškození bude odečteno od aktuálního zdraví pro Odhad."
+            }
+        },
+        "PF2E": {
+            "staminaToHp": {
+                "name": "Výdrž do Odhadů",
+                "hint": "Přidá body výdrže do odhadů."
+            },
+            "hideHazardHP": {
+                "name": "Skrýt odhady nebezpečí",
+                "hint": "Skryje odhady nebezpečí."
+            },
+            "hideVehicleHP": {
+                "name": "Skryje odhady pro Vozidla",
+                "hint": "Skryje odhad u vozidel."
+            }
+        },
+        "numenera": {
+            "countPools": {
+                "name": "Počítání prázdných \"Pools\"",
+                "hint": "Počítá prázdné \"pools\" namísto sumy jejich hodnot, s odhadem měnícím se pouze, pokud \"pool\" je vyčerpán nebo obnoven."
+            }
+        },
+        "starfinder": {
+            "addStamina": {
+                "name": "Body výdrže",
+                "hint": "Když je zapnuto, body výdrže budou přidány ke kondici pro kalkulace."
+            }
+        },
+        "worldbuilding": {
+            "simpleRule": {
+                "name": "Pravidlo odhadů",
+                "hint": "Vzorec JS pro výpočet podílu zdraví, které token má. Měňte s opatrností. Ve výchozím nastavení se předpokládá prostý sestupný výpočet zdraví, např. začínáte s 10/10 v poli zdraví a při poškození klesáte na 0/10."
+            }
+        },
+        "swade": {
+            "defaultWildCardMaxWounds": {
+                "name": "Výchozí maximální zranění Divoké karty",
+                "hint": "Toto je použito pro výpočet maximálního zranění, kterou \"Wild Card NPC\" může mít ve výchozím nastavení pro odhady."
+            }
+        }
+    }
+}

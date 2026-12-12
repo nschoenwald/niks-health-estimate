@@ -1,0 +1,267 @@
+{
+    "NHE": {
+        "core": {
+            "sample": "Exemple",
+            "custom": {
+                "FractionHP": {
+                    "name": "Chemin des données de Points de vie",
+                    "hint": "Votre système utilise peut-être un autre chemin de données. Si l'estimation ne s'affiche pas correctement, entrez le chemin de données dans l'attribut correct (ex : actor.system.health)."
+                },
+                "FractionMath": {
+                    "name": "Équation des fractions",
+                    "hint": "L'équation de PV de votre système peut être différente de celle par défaut, choisissez l'équation utilisée pour estimer la fraction santé.",
+                    "choices": {
+                        "0": "(PV actuel)/(PV max)",
+                        "1": "(PV max - PV actuel)/(PV max)"
+                    }
+                }
+            },
+            "estimates": {
+                "plural": "Estimations",
+                "worst": "Pire",
+                "best": "Meilleur",
+                "states": {
+                    "0": "Inconscient",
+                    "1": "Mourant",
+                    "2": "Grièvement blessé",
+                    "3": "Blessé",
+                    "4": "Légèrement blessé",
+                    "5": "Indemne"
+                },
+                "vehicles": {
+                    "0": "Détruit",
+                    "1": "En feu",
+                    "2": "Fumant",
+                    "3": "Endommagé",
+                    "4": "Rayé",
+                    "5": "Impeccable"
+                },
+                "thresholds": {
+                    "0": "Détruit",
+                    "1": "Brisé",
+                    "2": "Parfaitement opérationnel"
+                }
+            },
+            "estimationSettings": {
+                "title": "Paramètres d'estimation",
+                "AddEstimate": "Ajouter une estimation",
+                "addTable": "Ajouter une table",
+                "newTable": "Nouveau tableau",
+                "default": "Défaut",
+                "deleteTable": "Supprimer le tableau",
+                "estimate": "Estimation",
+                "prioDecrease": "Diminuer la priorité",
+                "prioIncrease": "Augmenter la priorité",
+                "ignoreColor": {
+                    "name": "Ignorer la couleur",
+                    "hint": "Ignore les couleurs de ce tableau et utilise les couleurs du prochain tableau valide pour le jeton. C'est destiné à régler les états qui devraient être prioritaires par rapport à une estimation, mais qui doivent tout de même utiliser le schéma de couleur de l'estimation."
+                }
+            },
+            "keybinds": {
+                "markDead": {
+                    "name": "Marquer comme mort",
+                    "hint": "Marque tous les tokens sélectionnés comme morts. Si tous les tokens sélectionnés sont déjà morts, ils seront remis en vie."
+                },
+                "dontMarkDead": {
+                    "name": "Ne pas marquer comme mort",
+                    "hint": "Permet aux PNJ de ne pas être affichés comme morts lorsque leurs PV atteignent 0 (par exemple, ils seront affichés comme inconscients). Ceci n'est utile que si vous utilisez le paramètre \"Les PNJ meurent immédiatement\"."
+                },
+                "hideEstimates": {
+                    "name": "Cacher les estimations",
+                    "hint": "Cache aux joueurs les estimations des jetons sélectionnés. Les estimations cachées ne s'afficheront pas dans la conversation si le paramètre est activé et seront affichées avec un (*) pour le MJ."
+                }
+            },
+            "combatOnly": {
+                "name": "Montrer seulement en combat",
+                "hint": "Montrer les estimations seulement quand un combat est actif."
+            },
+            "showDescription": {
+                "name": "Montrer les estimations : Utilisateurs",
+                "hint": "Montrer les estimations aux utilisateurs suivants.",
+                "choices": {
+                    "all": "Tous",
+                    "GM": "Maîtres de jeu",
+                    "Players": "Joueurs",
+                    "NPC": "Personnages non joueurs",
+                    "PC": "Personnages joueurs"
+                }
+            },
+            "showDescriptionTokenType": {
+                "name": "Montrer les estimations : Tokens",
+                "hint": "Montrer les estimations des tokens suivants."
+            },
+            "deathState": {
+                "name": "État Mort sous condition",
+                "hint1": "Montre le jeton comme défini sur le réglage {setting} lorsqu'il a été affecté par tout état qui utilise le jeu d'icône sur le réglage {setting2}.",
+                "hint2": "Montre le jeton comme indiqué sur le réglage {setting} lorsqu'il a été vaincu en combat."
+            },
+            "deathStateName": {
+                "name": "Nom de l'État de Mort",
+                "hint": "La description montrée quand un jeton est mort.",
+                "default": "Mort"
+            },
+            "deathMarker": {
+                "name": "Marqueur de la mort",
+                "hint": "Emplacement de l'icône de condition marquant les tokens morts."
+            },
+            "tooltipPosition": {
+                "name": "Position d'élévation de l'infobulle",
+                "hint": "Déplace l'élévation de l'infobulle pour éviter les conflits avec l'estimation lorsqu'elle est présentée au-dessus d'un jeton.",
+                "options": {
+                    "left": "gauche",
+                    "default": "Défaut (pas de changement)",
+                    "right": "Droite"
+                }
+            },
+            "NPCsJustDie": {
+                "name": "Mort immédiate des PNJs",
+                "hint": "Le dernier stade des jetons dont l'acteur n'est pas sélectionné par les joueurs est remplacé par le {setting}. Pour plus d'informations sur ce que signifie \"sélectionnés par les joueurs\" lisez le paragraphe Configuration de l'utilisateur dans l'article de Foundry concernant les \"utilisateurs et permissions\"."
+            },
+            "addTemp": {
+                "name": "Ajout de PV Temporaires",
+                "hint": "Inclure les points de vie temporaires dans le calcul de la description à afficher.\nPar exemple, si l'option est activée, le token recevant les points de vie temporaire aura l'air en meilleure santé, à moins qu'il ne soit déjà au maximum de ses points de vie."
+            },
+            "breakOnZeroMaxHP": {
+                "name": "Cache l'estimation sur les jetons",
+                "hint": "Utile pour les objets ayant un token.",
+                "options": {
+                    "none": "Ne cache pas l'estimation",
+                    "zero": "Avec un max de 0 PV",
+                    "one": "Avec un max de 1 PV",
+                    "zeroOrOne": "Avec un max de 0 ou 1 PV"
+                }
+            },
+            "menuSettings": {
+                "behaviorSettings": {
+                    "name": "Réglage du comportement",
+                    "plural": "Réglages du comportement"
+                },
+                "styleSettings": {
+                    "name": "Réglage du style",
+                    "plural": "Réglages du style"
+                },
+                "fontSize": {
+                    "name": "Taille de la police",
+                    "hint": "Accepte toute propriété CSS valable pour la taille de police"
+                },
+                "useColor": {
+                    "name": "Utiliser couleur",
+                    "hint": "Les descriptions s'afficheront en noir et blanc."
+                },
+                "smoothGradient": {
+                    "name": "Dégradé progressif",
+                    "hint": "Si désactivé, la couleur changera seulement lorsque la description suivante est atteinte. Si activé, elle reflète le pourcentage de points de vie."
+                },
+                "deadColor": {
+                    "name": "Couleur pour les tokens morts"
+                },
+                "outline": {
+                    "name": "Contour",
+                    "darken": "Assombri",
+                    "brighten": "Éclairci"
+                },
+                "position": {
+                    "name": "Hauteur",
+                    "hint": "La hauteur est fixée en fonction du cadre du jeton. Des valeurs négatives le montent, les positives l'abaissent.",
+                    "top": "Haut",
+                    "middle": "Milieu",
+                    "bottom": "Bas"
+                },
+                "position2": {
+                    "name": "Position",
+                    "hint": "La position relative par rapport au cadre du jeton."
+                },
+                "scaleToGridSize": {
+                    "name": "Mettre l'estimation à la taille de la grille",
+                    "hint": "Met à l'échelle l'estimation en fonction de la taille de la grille en partant du principe que la base de référence est de 100 px."
+                },
+                "scaleToZoom": {
+                    "name": "Mettre l'estimation à l'échelle pour Zoomer",
+                    "hint": "Met à l'échelle l'estimation en fonction de la distance du zoom."
+                }
+            }
+        },
+        "notifications": {
+            "terms": {
+                "shown": {
+                    "singular": "montré(e)"
+                },
+                "hidden": {
+                    "singular": "caché(e)"
+                }
+            },
+            "toggleEstimate": "L'estimation de la santé de {tokenName} est {term} aux joueurs."
+        },
+        "custom-system-builder": {
+            "FractionHP": {
+                "hint": "Ce sera probablement {dataPath1} ou {dataPath2}."
+            },
+            "tempHP": {
+                "name": "Chemin des données d'attribution des Points de vie temporaires",
+                "hint": "Laissez-le vide si le système n'en a pas ou si vous ne voulez pas qu'il soit ajouté à l'estimation."
+            }
+        },
+        "cyberpunk-red-core": {
+            "unorganics": {
+                "4": "Intact",
+                "3": "Opérationnel",
+                "2": "Dysfonctionnant",
+                "0": "Désactivé"
+            }
+        },
+        "cyphersystem": {
+            "impaired": {
+                "name": "Niveau de santé pour les PJ déficients",
+                "hint": "Fixer le niveau de santé maximal (actuel/maximal, fraction de 0,0 à 1,0) qui peut être reporté pour un PJ qui est déficient sur le compteur de mort"
+            },
+            "debilitated": {
+                "name": "Niveau de santé pour un PJ affaibli",
+                "hint": "Fixer le niveau de santé maximal (actuel/maximal, fraction de 0,0 à 1,0) qui peut être reporté pour un PJ qui est affaibli sur le compteur de mort"
+            }
+        },
+        "PF1": {
+            "addNonlethal": {
+                "name": "Utilise les dégâts non létaux",
+                "hint": "S'il est activé, les dégâts non létaux seront soustraits de la santé actuelle pour l'estimation."
+            }
+        },
+        "PF2E": {
+            "staminaToHp": {
+                "name": "Vitalité à estimer",
+                "hint": "Ajoute les points d'Endurance à l'estimation."
+            },
+            "hideHazardHP": {
+                "name": "Cacher l'estimation sur les pièges",
+                "hint": "Cache l'estimation provenant des pièges."
+            },
+            "hideVehicleHP": {
+                "name": "Cacher l'estimation sur les véhicules",
+                "hint": "Cache l'estimation pour les véhicules."
+            }
+        },
+        "numenera": {
+            "countPools": {
+                "name": "Compter les réserves vides",
+                "hint": "Compter les réserves vides au lieu de la somme de leurs valeurs, l'estimation ne changeant que lorsqu'une réserve est épuisée ou remplie."
+            }
+        },
+        "starfinder": {
+            "addStamina": {
+                "name": "Compte de l'Endurance",
+                "hint": "Avec ce réglage l'Endurance sera ajoutée aux PV pour les calculs."
+            }
+        },
+        "worldbuilding": {
+            "simpleRule": {
+                "name": "Règle d'estimation",
+                "hint": "La formule JS pour calculer la fraction de santé que le token possède. À modifier avec prudence. La valeur par défaut suppose une simple santé descendante, par exemple vous commencez avec 10/10 pour descendre à 0/10 en subissant des dégâts."
+            }
+        },
+        "swade": {
+            "defaultWildCardMaxWounds": {
+                "name": "Blessures maximales du joker par défaut",
+                "hint": "Ceci est utilisé pour calculer les blessures maximales par défaut qu'un PNJ Joker aura pour les estimations."
+            }
+        }
+    }
+}

@@ -1,0 +1,306 @@
+{
+    "NHE": {
+        "SETTINGS": {
+            "display": {
+                "name": "Schätzungen anzeigen",
+                "hint": "Wann du die Schätzungen siehst. Diese Einstellung gilt nur für dich, jeder wählt sie selbst. „Namen einfärben“ färbt die Namen der Token, statt einen Text anzuzeigen.",
+                "options": {
+                    "default": "Beim Überfahren mit der Maus",
+                    "always": "Immer anzeigen",
+                    "nameplate": "Namen einfärben",
+                    "disabled": "Nie anzeigen"
+                }
+            }
+        },
+        "core": {
+            "sample": "Beispiel",
+            "custom": {
+                "FractionHP": {
+                    "name": "Datenpfad der Trefferpunkte",
+                    "hint": "Dein Spielsystem verwendet vielleicht einen anderen Datenpfad. Wenn die Schätzung nicht stimmt, gib hier den Datenpfad des richtigen Attributs ein."
+                },
+                "FractionMath": {
+                    "name": "Berechnung des Anteils",
+                    "hint": "Dein Spielsystem berechnet Trefferpunkte vielleicht anders. Wähle die Formel, mit der der Gesundheitsanteil geschätzt wird.",
+                    "choices": {
+                        "0": "(Aktuelle TP)/(Maximale TP)",
+                        "1": "(Maximale TP - Aktuelle TP)/(Maximale TP)"
+                    }
+                }
+            },
+            "estimates": {
+                "plural": "Schätzungen",
+                "worst": "Schlechteste",
+                "best": "Beste",
+                "states": {
+                    "0": "Bewusstlos",
+                    "1": "Dem Tode nah",
+                    "2": "Schwer verletzt",
+                    "3": "Verletzt",
+                    "4": "Leicht verletzt",
+                    "5": "Unverletzt"
+                },
+                "vehicles": {
+                    "0": "Zerstört",
+                    "1": "Brennend",
+                    "2": "Rauchend",
+                    "3": "Verbeult",
+                    "4": "Zerkratzt",
+                    "5": "Makellos"
+                },
+                "thresholds": {
+                    "0": "Zerstört",
+                    "1": "Kaputt",
+                    "2": "Voll funktionsfähig"
+                }
+            },
+            "estimationSettings": {
+                "title": "Einstellungen für Schätzungen",
+                "AddEstimate": "Schätzung hinzufügen",
+                "addTable": "Tabelle hinzufügen",
+                "newTable": "Neue Tabelle",
+                "default": "Standard",
+                "deleteTable": "Tabelle löschen",
+                "actorTypes": "Akteurtypen",
+                "estimate": "Schätzung",
+                "statusEffects": "Statuseffekte",
+                "prioDecrease": "Priorität verringern",
+                "prioIncrease": "Priorität erhöhen",
+                "ignoreColor": {
+                    "name": "Farbe ignorieren",
+                    "hint": "Ignoriert die Farben dieser Tabelle und verwendet die Farben der nächsten Tabelle, die für das Token gilt. Das ist für Zustände gedacht, die Vorrang vor einer Schätzung haben, aber deren Farbe behalten sollen."
+                },
+                "newEstimate": "Eigene Stufe"
+            },
+            "keybinds": {
+                "markDead": {
+                    "name": "Als tot markieren",
+                    "hint": "Markiert alle ausgewählten Token als tot. Wenn alle ausgewählten Token bereits tot sind, gelten sie wieder als lebendig."
+                },
+                "dontMarkDead": {
+                    "name": "Nicht als tot markieren",
+                    "hint": "NSC werden nicht als tot angezeigt, wenn ihre Schätzung 0 erreicht. Das ist nur mit der Einstellung {setting} sinnvoll."
+                },
+                "hideEstimates": {
+                    "name": "Schätzungen vor Spielern verbergen",
+                    "hint": "Verborgene Schätzungen werden für den SL mit einem Sternchen (*) angezeigt."
+                }
+            },
+            "combatOnly": {
+                "name": "Nur im Kampf anzeigen",
+                "hint": "Zeigt die Schätzungen nur, während ein Kampf läuft."
+            },
+            "showDescription": {
+                "name": "Schätzungen anzeigen: Benutzer",
+                "hint": "Zeigt die Schätzungen diesen Benutzern.",
+                "choices": {
+                    "all": "Alle",
+                    "GM": "Spielleiter",
+                    "Players": "Spieler",
+                    "NPC": "Nichtspielercharaktere",
+                    "PC": "Spielercharaktere"
+                }
+            },
+            "showDescriptionTokenType": {
+                "name": "Schätzungen anzeigen: Token",
+                "hint": "Zeigt die Schätzungen dieser Token."
+            },
+            "deathState": {
+                "name": "Todeszustand bei Zustand",
+                "hint1": "Zeigt das Token wie in {setting} festgelegt an, wenn es einen Zustand mit dem in {setting2} festgelegten Symbol hat.",
+                "hint2": "Zeigt das Token wie in {setting} festgelegt an, wenn es im Kampf als besiegt markiert wurde."
+            },
+            "deathStateName": {
+                "name": "Name des Todeszustands",
+                "hint": "Die Beschreibung, die angezeigt wird, wenn ein Token tot ist.",
+                "default": "Tot"
+            },
+            "deathMarker": {
+                "name": "Todesmarker",
+                "hint": "Pfad zum Zustandssymbol, das tote Token markiert."
+            },
+            "tooltipPosition": {
+                "name": "Position der Höhenangabe",
+                "hint": "Verschiebt die Höhenangabe des Tokens, damit sie die Schätzung am oberen Rand des Tokens nicht überdeckt.",
+                "options": {
+                    "left": "Links",
+                    "default": "Standard (keine Änderung)",
+                    "right": "Rechts"
+                }
+            },
+            "NPCsJustDie": {
+                "name": "NSC sterben sofort",
+                "hint": "NSC werden als tot angezeigt, wenn sie ihre letzte Gesundheitsstufe erreichen."
+            },
+            "addTemp": {
+                "name": "Temporäre Trefferpunkte einrechnen",
+                "hint": "Rechnet temporäre Trefferpunkte in die Schätzung ein."
+            },
+            "breakOnZeroMaxHP": {
+                "name": "Schätzungen bei Token verbergen",
+                "hint": "Nützlich für Objekte mit Token.",
+                "options": {
+                    "none": "Schätzungen nicht verbergen",
+                    "zero": "mit maximal 0 TP",
+                    "one": "mit maximal 1 TP",
+                    "zeroOrOne": "mit maximal 0 oder 1 TP"
+                }
+            },
+            "menuSettings": {
+                "behaviorSettings": {
+                    "name": "Verhaltenseinstellung",
+                    "plural": "Verhaltenseinstellungen"
+                },
+                "styleSettings": {
+                    "name": "Stileinstellung",
+                    "plural": "Stileinstellungen"
+                },
+                "fontSize": {
+                    "name": "Schriftgröße",
+                    "hint": "Die Größe der Schätzungen."
+                },
+                "useColor": {
+                    "name": "Farbe verwenden",
+                    "hint": "Wenn ausgeschaltet, werden die Schätzungen in Schwarz-Weiß angezeigt."
+                },
+                "smoothGradient": {
+                    "name": "Weicher Farbverlauf",
+                    "hint": "Ist diese Einstellung aus, wechselt die Farbe nur mit der nächsten Beschreibung. Ist sie an, zeigt die Farbe den genauen Anteil der Trefferpunkte."
+                },
+                "deadColor": {
+                    "name": "Farbe toter Token"
+                },
+                "outline": {
+                    "name": "Kontur",
+                    "darken": "Abdunkeln",
+                    "brighten": "Aufhellen"
+                },
+                "position": {
+                    "name": "Höhe",
+                    "hint": "Die Höhe relativ zum Rahmen des Tokens. Negative Werte verschieben die Schätzung nach oben, positive nach unten.",
+                    "top": "Oben",
+                    "middle": "Mitte",
+                    "bottom": "Unten"
+                },
+                "position2": {
+                    "name": "Position",
+                    "hint": "Die Position relativ zum Rahmen des Tokens."
+                },
+                "scaleToGridSize": {
+                    "name": "An Rastergröße anpassen",
+                    "hint": "Skaliert die Schätzungen mit der Rastergröße."
+                },
+                "gridSize": {
+                    "name": "Basis-Rastergröße",
+                    "hint": "Die Rastergröße, bei der die Schätzungen ihre normale Größe haben. Nützlich für Kartenpakete mit anderen Rastergrößen."
+                },
+                "scaleToTokenSize": {
+                    "name": "An Tokengröße anpassen",
+                    "hint": "Skaliert die Schätzungen mit der Breite des Tokens."
+                },
+                "scaleToZoom": {
+                    "name": "An Zoom anpassen",
+                    "hint": "Skaliert die Schätzungen mit der Zoomstufe."
+                }
+            }
+        },
+        "notifications": {
+            "terms": {
+                "shown": {
+                    "singular": "sichtbar"
+                },
+                "hidden": {
+                    "singular": "verborgen"
+                }
+            },
+            "toggleEstimate": "Die Schätzung von {tokenName} ist für Spieler jetzt {term}.",
+            "toggleEstimates": {
+                "shown": "Die Schätzungen von {count} Token sind für Spieler jetzt sichtbar.",
+                "hidden": "Die Schätzungen von {count} Token sind für Spieler jetzt verborgen."
+            },
+            "legacyActive": "Nik's Health Estimate ist ausgeschaltet, weil das ursprüngliche Health Estimate aktiv ist. Verwende nur eines der beiden.",
+            "migrated": "Nik's Health Estimate hat deine Daten von Health Estimate übernommen: {settings} Einstellungen, {flags} Token und Akteure."
+        },
+        "custom-system-builder": {
+            "FractionHP": {
+                "hint": "Das ist wahrscheinlich {dataPath1} oder {dataPath2}."
+            },
+            "tempHP": {
+                "name": "Datenpfad der temporären Trefferpunkte",
+                "hint": "Lass das Feld leer, wenn das Spielsystem keine hat oder sie nicht in die Schätzung einfließen sollen."
+            }
+        },
+        "cyberpunk-red-core": {
+            "unorganics": {
+                "4": "Intakt",
+                "3": "Betriebsbereit",
+                "2": "Gestört",
+                "0": "Deaktiviert"
+            }
+        },
+        "cyphersystem": {
+            "impaired": {
+                "name": "Gesundheitslevel für beeinträchtigte SC",
+                "hint": "Legt den maximalen Gesundheitszustand (aktuell / maximal, Bereich 0.0 - 1.0) fest, der für einen SC gemeldet werden kann, der auf dem \"Death Track\" beeinträchtigt ist"
+            },
+            "debilitated": {
+                "name": "Gesundheitslevel für geschwächte SC",
+                "hint": "Legt den maximalen Gesundheitszustand (aktuell / maximal, Bereich 0.0 - 1.0) fest, der für einen SC gemeldet werden kann, der auf dem \"Death Track\" geschwächt ist"
+            }
+        },
+        "draw-steel": {
+            "hideObjectHP": {
+                "name": "Schätzungen für Objekte ausblenden",
+                "hint": "Blendet die Schätzungen von Objekten aus."
+            }
+        },
+        "DND5E": {
+            "creatureTypes": "Kreaturentypen",
+            "customCreatureTypes": "Eigene Kreaturentypen"
+        },
+        "PF1": {
+            "addNonlethal": {
+                "name": "Nicht-tödlichen Schaden verwenden",
+                "hint": "Wenn aktiviert, wird nicht-tödlicher Schaden von den aktuellen TP für die Schätzung abgezogen."
+            }
+        },
+        "PF2E": {
+            "staminaToHp": {
+                "name": "Ausdauer in die Schätzung einrechnen",
+                "hint": "Rechnet Ausdauerpunkte in die Schätzung ein."
+            },
+            "hideHazardHP": {
+                "name": "Schätzungen für Gefahren ausblenden",
+                "hint": "Blendet die Schätzungen von Gefahren aus."
+            },
+            "hideVehicleHP": {
+                "name": "Schätzungen für Fahrzeuge ausblenden",
+                "hint": "Blendet die Schätzungen von Fahrzeugen aus."
+            }
+        },
+        "numenera": {
+            "countPools": {
+                "name": "Zähle leere Pools",
+                "hint": "Zählung leerer Pools anstelle der Summe ihrer Werte, wobei sich die Schätzung nur ändert, wenn ein Pool erschöpft ist oder aufgefüllt wird."
+            }
+        },
+        "starfinder": {
+            "addStamina": {
+                "name": "Ausdauer berücksichtigen",
+                "hint": "Wenn diese Einstellung aktiviert ist, wird die Ausdauer bei der Berechnung zu den TP addiert."
+            }
+        },
+        "worldbuilding": {
+            "simpleRule": {
+                "name": "Schätzungs-Regel",
+                "hint": "Die JS-Formel für die Berechnung des Anteils an Gesundheit, den ein Token hat. Mit Vorsicht zu ändern. Standardmäßig wird von einer einfachen absteigenden Gesundheit ausgegangen, d.h. du beginnst mit 10/10 in deinem Gesundheitsfeld und gehst auf 0/10 herunter, wenn du Schaden nimmst."
+            }
+        },
+        "swade": {
+            "defaultWildCardMaxWounds": {
+                "name": "Standard für maximale Wunden von Wildcards",
+                "hint": "Die maximale Anzahl an Wunden, mit der die Schätzung von Wildcard-NSC standardmäßig rechnet."
+            }
+        }
+    }
+}

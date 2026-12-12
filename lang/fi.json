@@ -1,0 +1,105 @@
+{
+    "NHE": {
+        "core": {
+            "custom": {
+                "FractionHP": {
+                    "name": "Kestopisteiden attribuutin tietopolku",
+                    "hint": "Järjestelmäsi saattaa käyttää toista tietopolkua. Jos arvio ei näy oikein, syötä oikean attribuutin tietopolku (esim. actor.system.health)."
+                },
+                "FractionMath": {
+                    "name": "Murtoluvun yhtälö",
+                    "hint": "Järjestelmäsi KP-yhtälö saattaa olla erilainen kuin oletusarvo, valitse yhtälö, jota käytetään kestopisteiden murtoluvun arvioimiseen.",
+                    "choices": {
+                        "0": "(Nykyiset KP:t) ∕ (maks. KP:llä)",
+                        "1": "(Maks. KP − nykyinen KO) ∕ (maks. KP)"
+                    }
+                }
+            },
+            "estimates": {
+                "worst": "Huonoin",
+                "best": "Paras",
+                "states": {
+                    "0": "Tajuton",
+                    "1": "Lähellä kuolemaa",
+                    "2": "Pahasti loukkaantunut",
+                    "3": "Loukkaantunut",
+                    "4": "Lievästi loukkaantunut",
+                    "5": "Täysikuntoinen"
+                },
+                "vehicles": {
+                    "0": "Romuttunut",
+                    "1": "Liekeissä",
+                    "2": "Savuttaa"
+                }
+            },
+            "keybinds": {
+                "markDead": {
+                    "name": "Merkitse kuolleeksi",
+                    "hint": "Merkitsee kaikki valitut pelinappulat kuolleiksi. Jos kaikki valitut ovat jo kuolleita, ne palautetaan eläviksi."
+                },
+                "dontMarkDead": {
+                    "name": "Älä merkitse kuolleeksi",
+                    "hint": "Ei merkitse EPH:ja kuolleiksi, kun niiden KP:t ovat 0 (esim. se näkyy tajuttomana). Tämä on hyödyllinen vain, jos käytät asetusta \"{setting}\"."
+                },
+                "hideEstimates": {
+                    "name": "Piilota arviot",
+                    "hint": "Piilottaa valittujen pelinappuloiden arviot pelaajilta. Piilotettuja arvioita ei lähetetä keskusteluun, jos asetus on päällä, ja ne näytetään tähdellä (*) PJ:lle."
+                }
+            },
+            "showDescription": {
+                "name": "Näytä arviot: käyttäjät",
+                "hint": "Näytä arviot seuraaville käyttäjille.",
+                "choices": {
+                    "all": "Kaikille",
+                    "GM": "Pelinjohtajille",
+                    "Players": "Pelaajille",
+                    "NPC": "Ei-pelaajahahmoille",
+                    "PC": "Pelaajahahmoille"
+                }
+            },
+            "showDescriptionTokenType": {
+                "name": "Näytä arviot: pelinappulat",
+                "hint": "Näytä seuraavien pelinappuloiden arviot."
+            },
+            "deathStateName": {
+                "name": "Kuollut-tilan nimi",
+                "hint": "Kuvaus, joka näytetään, kun pelinappula on kuollut.",
+                "default": "Kuollut"
+            },
+            "deathMarker": {
+                "name": "Kuolleen merkki"
+            },
+            "NPCsJustDie": {
+                "name": "EPH:t kuolevat välittömästi",
+                "hint": "Niiden pelinappuloiden viimeinen vaihe, joiden hahmoja pelaajat eivät ole valinneet, korvataan asetuksella \"{setting}\". Lisätietoja siitä, mitä \"pelaajien valitsemat\" tarkoittaa, on Foundryn Käyttäjät ja käyttöoikeudet -artikkelin Käyttäjämääritykset-osiossa."
+            },
+            "addTemp": {
+                "name": "Lisää tilapäiset kestopisteet"
+            },
+            "breakOnZeroMaxHP": {
+                "hint": "Hyödyllinen kappaleille, joissa on pelinappuloita."
+            },
+            "menuSettings": {
+                "deadColor": {
+                    "name": "Kuolleiden pelinappuloiden väri"
+                },
+                "outline": {
+                    "name": "Ääriviiva",
+                    "darken": "Tummenna",
+                    "brighten": "Kirkasta"
+                },
+                "position": {
+                    "name": "Sijainti",
+                    "top": "Ylhäällä",
+                    "middle": "Keskellä",
+                    "bottom": "Alhaalla"
+                }
+            }
+        },
+        "custom-system-builder": {
+            "FractionHP": {
+                "hint": "Tämä on todennäköisesti {dataPath1} tai {dataPath2}."
+            }
+        }
+    }
+}

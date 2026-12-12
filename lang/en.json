@@ -1,0 +1,306 @@
+{
+    "NHE": {
+        "SETTINGS": {
+            "display": {
+                "name": "Display Estimates",
+                "hint": "When you see the estimates. This setting is only for you, everyone picks their own. \"Color Names\" colors the names of the tokens instead of showing a text.",
+                "options": {
+                    "default": "On Mouse Hover",
+                    "always": "Always Display",
+                    "nameplate": "Color Names",
+                    "disabled": "Never Display"
+                }
+            }
+        },
+        "core": {
+            "sample": "Sample",
+            "custom": {
+                "FractionHP": {
+                    "name": "Hit Points Attribute Data Path",
+                    "hint": "Your system might be using another data path. If the estimate isn't showing correctly, input the data path to the correct attribute."
+                },
+                "FractionMath": {
+                    "name": "Fraction Equation",
+                    "hint": "Your system's HP equation might be different than the default, choose the equation used to estimate the health fraction.",
+                    "choices": {
+                        "0": "(Current HP)/(Max HP)",
+                        "1": "(Max HP - Current HP)/(Max HP)"
+                    }
+                }
+            },
+            "estimates": {
+                "plural": "Estimates",
+                "worst": "Worst",
+                "best": "Best",
+                "states": {
+                    "0": "Unconscious",
+                    "1": "Near Death",
+                    "2": "Badly Injured",
+                    "3": "Injured",
+                    "4": "Barely Injured",
+                    "5": "Unharmed"
+                },
+                "vehicles": {
+                    "0": "Wrecked",
+                    "1": "Flaming",
+                    "2": "Smoking",
+                    "3": "Battered",
+                    "4": "Scratched",
+                    "5": "Pristine"
+                },
+                "thresholds": {
+                    "0": "Wrecked",
+                    "1": "Broken",
+                    "2": "Fully Functional"
+                }
+            },
+            "estimationSettings": {
+                "title": "Estimation Settings",
+                "AddEstimate": "Add Estimate",
+                "addTable": "Add Table",
+                "newTable": "New Table",
+                "default": "Default",
+                "deleteTable": "Delete Table",
+                "actorTypes": "Actor Types",
+                "estimate": "Estimate",
+                "statusEffects": "Status Effects",
+                "prioDecrease": "Decrease Priority",
+                "prioIncrease": "Increase Priority",
+                "ignoreColor": {
+                    "name": "Ignore Color",
+                    "hint": "Ignores the colors from this table and uses the colors from the next valid table for the token. This is intended for conditions that should take priority over an estimate, but still reflect the estimate's color scheme."
+                },
+                "newEstimate": "Custom"
+            },
+            "keybinds": {
+                "markDead": {
+                    "name": "Mark as Dead",
+                    "hint": "Marks all the selected tokens as Dead. If all the selected tokens are already Dead, they'll be reset to alive."
+                },
+                "dontMarkDead": {
+                    "name": "Don't Mark as Dead",
+                    "hint": "NPCs aren't shown as dead when their estimate reaches 0. This is only useful with the {setting} setting."
+                },
+                "hideEstimates": {
+                    "name": "Hide Estimates from Players",
+                    "hint": "Hidden estimates will be shown with an asterisk (*) for the GM."
+                }
+            },
+            "combatOnly": {
+                "name": "Show Only in Combat",
+                "hint": "Shows the estimates only while a combat is running."
+            },
+            "showDescription": {
+                "name": "Show Estimates: Users",
+                "hint": "Show estimates to the following users.",
+                "choices": {
+                    "all": "All",
+                    "GM": "Gamemasters",
+                    "Players": "Players",
+                    "NPC": "Non-Player Characters",
+                    "PC": "Player Characters"
+                }
+            },
+            "showDescriptionTokenType": {
+                "name": "Show Estimates: Tokens",
+                "hint": "Show estimates of the following tokens."
+            },
+            "deathState": {
+                "name": "Death State on Condition",
+                "hint1": "Show the token as set in {setting} when it has a condition with the icon set in {setting2}.",
+                "hint2": "Show the token as set in {setting} when it has been marked as defeated in combat."
+            },
+            "deathStateName": {
+                "name": "Dead State Name",
+                "hint": "The description shown when a token is dead.",
+                "default": "Dead"
+            },
+            "deathMarker": {
+                "name": "Death Marker",
+                "hint": "Path to the condition icon that marks the dead tokens."
+            },
+            "tooltipPosition": {
+                "name": "Elevation Tooltip Position",
+                "hint": "Moves the Elevation Tooltip to avoid conflicts with the Estimate when rendered at the top of the token.",
+                "options": {
+                    "left": "Left",
+                    "default": "Default (no change)",
+                    "right": "Right"
+                }
+            },
+            "NPCsJustDie": {
+                "name": "NPCs Just Die",
+                "hint": "NPCs are shown as Dead when they reach their last health stage."
+            },
+            "addTemp": {
+                "name": "Add Temporary Health",
+                "hint": "Include temporary health points when calculating the estimate."
+            },
+            "breakOnZeroMaxHP": {
+                "name": "Hide Estimates on Tokens",
+                "hint": "Useful for objects with tokens.",
+                "options": {
+                    "none": "Don't hide estimates",
+                    "zero": "with 0 Max HP",
+                    "one": "with 1 Max HP",
+                    "zeroOrOne": "with 0 or 1 Max HP"
+                }
+            },
+            "menuSettings": {
+                "behaviorSettings": {
+                    "name": "Behavior Setting",
+                    "plural": "Behavior Settings"
+                },
+                "styleSettings": {
+                    "name": "Style Setting",
+                    "plural": "Style Settings"
+                },
+                "fontSize": {
+                    "name": "Font Size",
+                    "hint": "The size of the estimates."
+                },
+                "useColor": {
+                    "name": "Use Color",
+                    "hint": "If turned off, the estimates are shown in black and white."
+                },
+                "smoothGradient": {
+                    "name": "Smooth Gradient",
+                    "hint": "With this setting off the color will only change when the next description is reached, with it on it will reflect the health percentage."
+                },
+                "deadColor": {
+                    "name": "Color of dead tokens"
+                },
+                "outline": {
+                    "name": "Outline",
+                    "darken": "Darken",
+                    "brighten": "Brighten"
+                },
+                "position": {
+                    "name": "Height",
+                    "hint": "The height is set relative to the token's frame. Negative values push it higher; positive, lower.",
+                    "top": "Top",
+                    "middle": "Middle",
+                    "bottom": "Bottom"
+                },
+                "position2": {
+                    "name": "Position",
+                    "hint": "The position relative to the token's frame."
+                },
+                "scaleToGridSize": {
+                    "name": "Scale Estimates to Grid Size",
+                    "hint": "Scales the estimate based on the grid size."
+                },
+                "gridSize": {
+                    "name": "Base Grid Size",
+                    "hint": "The baseline grid size for the scaling. Useful for map packs that use different grid sizes."
+                },
+                "scaleToTokenSize": {
+                    "name": "Scale to Token Size",
+                    "hint": "Scales the estimates based on the token's width."
+                },
+                "scaleToZoom": {
+                    "name": "Scale Estimates to Zoom",
+                    "hint": "Scales the estimate based on the zoom distance."
+                }
+            }
+        },
+        "notifications": {
+            "terms": {
+                "shown": {
+                    "singular": "visible"
+                },
+                "hidden": {
+                    "singular": "hidden"
+                }
+            },
+            "toggleEstimate": "The estimate of {tokenName} is now {term} for players.",
+            "toggleEstimates": {
+                "shown": "The estimates of {count} tokens are now shown to players.",
+                "hidden": "The estimates of {count} tokens are now hidden from players."
+            },
+            "legacyActive": "Nik's Health Estimate is turned off because the original Health Estimate is active. Use only one of the two.",
+            "migrated": "Nik's Health Estimate copied your data from Health Estimate: {settings} settings, {flags} tokens and actors."
+        },
+        "custom-system-builder": {
+            "FractionHP": {
+                "hint": "This will probably be {dataPath1} or {dataPath2}."
+            },
+            "tempHP": {
+                "name": "Temporary Hit Points Attribute Data Path",
+                "hint": "Leave it blank if the system doesn't have one or if you don't want it to be added to the estimation."
+            }
+        },
+        "cyberpunk-red-core": {
+            "unorganics": {
+                "4": "Intact",
+                "3": "Operational",
+                "2": "Malfunctioning",
+                "0": "Disabled"
+            }
+        },
+        "cyphersystem": {
+            "impaired": {
+                "name": "Health level for Impaired PCs",
+                "hint": "Sets the maximum health level (current / maximum, fraction 0.0 - 1.0) that can be reported for a PC that is Impaired on the Death Track"
+            },
+            "debilitated": {
+                "name": "Health level for Debilitated PCs",
+                "hint": "Sets the maximum health level (current / maximum, fraction 0.0 - 1.0) that can be reported for a PC that is Debilitated on the Death Track"
+            }
+        },
+        "draw-steel": {
+            "hideObjectHP": {
+                "name": "Hide Objects' Estimates",
+                "hint": "Hides the estimates of objects."
+            }
+        },
+        "DND5E": {
+            "creatureTypes": "Creature Types",
+            "customCreatureTypes": "Custom Creature Types"
+        },
+        "PF1": {
+            "addNonlethal": {
+                "name": "Use Nonlethal Damage",
+                "hint": "If enabled nonlethal damage will be substracted from current health for estimation."
+            }
+        },
+        "PF2E": {
+            "staminaToHp": {
+                "name": "Stamina to Estimate",
+                "hint": "Add Stamina Points to the estimate."
+            },
+            "hideHazardHP": {
+                "name": "Hide Hazards' Estimates",
+                "hint": "Hides the estimates of hazards."
+            },
+            "hideVehicleHP": {
+                "name": "Hide Vehicles' Estimates",
+                "hint": "Hides the estimates of vehicles."
+            }
+        },
+        "numenera": {
+            "countPools": {
+                "name": "Count Empty Pools",
+                "hint": "Count empty pools instead of sum of their values, with the estimation only changing when a pool is depleted or replenished."
+            }
+        },
+        "starfinder": {
+            "addStamina": {
+                "name": "Account for Stamina",
+                "hint": "With this setting on, Stamina will be added to HP for calculations."
+            }
+        },
+        "worldbuilding": {
+            "simpleRule": {
+                "name": "Estimation Rule",
+                "hint": "The JS formula for calculating the fraction of health token has. Alter with caution. Default assumes simple descending health, e.g. you start with 10/10 in your health field and go down to 0/10 when taking damage."
+            }
+        },
+        "swade": {
+            "defaultWildCardMaxWounds": {
+                "name": "Default Wild Card's Max Wounds",
+                "hint": "This is used to calculate the max wounds a Wild Card NPC should have by default for estimations."
+            }
+        }
+    }
+}

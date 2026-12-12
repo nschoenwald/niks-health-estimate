@@ -1,0 +1,298 @@
+{
+    "NHE": {
+        "SETTINGS": {
+            "display": {
+                "name": "Exibir estimativas",
+                "options": {
+                    "default": "Ao passar o mouse",
+                    "always": "Sempre exibir",
+                    "nameplate": "Colorir nome dos tokens",
+                    "disabled": "Nunca exibir"
+                }
+            }
+        },
+        "core": {
+            "sample": "Exemplo",
+            "custom": {
+                "FractionHP": {
+                    "name": "Caminho de Dados do Atributo de Pontos de Vida",
+                    "hint": "Seu sistema pode estar usando um outro caminho de dados. Se a estimativa não estiver aparecendo corretamente, informe o caminho de dados para o atributo correto."
+                },
+                "FractionMath": {
+                    "name": "Equação da Fração",
+                    "hint": "A equação de pontos de vida do seu sistema pode ser diferente do padrão, escolha a equação usada para calcular a fração da estimativa de vida.",
+                    "choices": {
+                        "0": "(PV Atual)/(PV Máx.)",
+                        "1": "(PV Máx. - PV Atual)/(PV Máx.)"
+                    }
+                }
+            },
+            "estimates": {
+                "plural": "Estimativas",
+                "worst": "Pior",
+                "best": "Melhor",
+                "states": {
+                    "0": "Inconsciente",
+                    "1": "Quase Morto",
+                    "2": "Gravemente Ferido",
+                    "3": "Ferido",
+                    "4": "Escoriado",
+                    "5": "Ileso"
+                },
+                "vehicles": {
+                    "0": "Destruído",
+                    "1": "Gravemente Danificado",
+                    "2": "Muito Danificado",
+                    "3": "Ligeiramente Danificado",
+                    "4": "Danificado",
+                    "5": "Perfeito"
+                },
+                "thresholds": {
+                    "0": "Destruído",
+                    "1": "Quebrado",
+                    "2": "Funcional"
+                }
+            },
+            "estimationSettings": {
+                "title": "Configurações de Estimações",
+                "AddEstimate": "Adicionar Estimativa",
+                "addTable": "Adicionar Tabela",
+                "newTable": "Nova Tabela",
+                "default": "Padrão",
+                "deleteTable": "Deletar Tabela",
+                "actorTypes": "Tipos de atores",
+                "estimate": "Estimativa",
+                "statusEffects": "Efeitos de Status",
+                "prioDecrease": "Diminuir Prioridade",
+                "prioIncrease": "Aumentar Prioridade",
+                "ignoreColor": {
+                    "name": "Ignorar Cor",
+                    "hint": "Ignora as cores desta tabela e usa as cores da próxima tabela válida para o token. Esta opção é para condições que devem ter prioridade sobre uma estimativa, mas ainda refletem o esquema de cores da estimativa."
+                }
+            },
+            "keybinds": {
+                "markDead": {
+                    "name": "Marcar como Morto",
+                    "hint": "Marca todos os tokens selecionados como Mortos. Se todos os tokens selecionados já estiverem mortos, eles serão redefinidos como vivos."
+                },
+                "dontMarkDead": {
+                    "name": "Não Marcar como Morto",
+                    "hint": "Faz com que PNJs não apareçam como Mortos quando sua estimativa chegar 0. Isso só é útil se você usar a configuração {setting}."
+                },
+                "hideEstimates": {
+                    "name": "Ocultar estimativas dos jogadores",
+                    "hint": "Estimativas ocultas serão exibidas com um asterisco (*) para o MJ."
+                }
+            },
+            "combatOnly": {
+                "name": "Mostrar apenas em combate",
+                "hint": "Mostra as estimativas apenas quando um combate estiver ativo."
+            },
+            "showDescription": {
+                "name": "Mostrar Estimativas: Usuários",
+                "hint": "Mostra as estimativas para os seguintes usuários.",
+                "choices": {
+                    "all": "Todos",
+                    "GM": "Mestres",
+                    "Players": "Jogadores",
+                    "NPC": "Personagens Não Jogadores",
+                    "PC": "Personagens Jogadores"
+                }
+            },
+            "showDescriptionTokenType": {
+                "name": "Mostrar Estimativas: Tokens",
+                "hint": "Mostra as estimativas dos seguintes tokens."
+            },
+            "deathState": {
+                "name": "Condição Morto",
+                "hint1": "Mostra o token como definido na configuração {setting} quando afetado por qualquer condição que use o ícone da configuração {setting2}.",
+                "hint2": "Mostra o token como definido na configuração {setting} quando o token estiver marcado como derrotado em combate."
+            },
+            "deathStateName": {
+                "name": "Nome do Estado de Morte",
+                "hint": "A descrição exibida quando o token está morto.",
+                "default": "Morto"
+            },
+            "deathMarker": {
+                "name": "Marcador de morte",
+                "hint": "O caminho para o ícone que marca os tokens com a Condição Morto."
+            },
+            "tooltipPosition": {
+                "name": "Posição da dica de ferramenta de elevação",
+                "hint": "Move a dica de ferramenta de elevação para evitar conflitos com a estimativa quando renderizada na parte superior do token.",
+                "options": {
+                    "left": "Esquerda",
+                    "default": "Padrão (sem alteração)",
+                    "right": "Direita"
+                }
+            },
+            "NPCsJustDie": {
+                "name": "PNJs simplesmente morrem",
+                "hint": "PNJs são exibidos como “Mortos” quando atingem seu último nível de vida."
+            },
+            "addTemp": {
+                "name": "Adicionar Pontos de Vida Temporários",
+                "hint": "Inclui pontos de vida temporários no cálculo que o descritor mostra."
+            },
+            "breakOnZeroMaxHP": {
+                "name": "Ocultar estimativas em tokens",
+                "hint": "Útil para tokens de objetos.",
+                "options": {
+                    "none": "Não esconder estimativas",
+                    "zero": "com 0 PV máximo",
+                    "one": "com 1 PV máximo",
+                    "zeroOrOne": "com 0 ou 1 PV máximo"
+                }
+            },
+            "menuSettings": {
+                "behaviorSettings": {
+                    "name": "Configuração de Comportamento",
+                    "plural": "Configurações de Comportamento"
+                },
+                "styleSettings": {
+                    "name": "Configuração de Estilo",
+                    "plural": "Configurações de Estilo"
+                },
+                "fontSize": {
+                    "name": "Tamanho da Fonte",
+                    "hint": "Aceita qualquer propriedade de tamanho válidas para fontes CSS"
+                },
+                "useColor": {
+                    "name": "Usar Cor",
+                    "hint": "Os descritores serão mostrados em preto e branco."
+                },
+                "smoothGradient": {
+                    "name": "Gradiente Suave",
+                    "hint": "Com esta configuração ligada, a cor refletirá a mudança gradual da vitalidade. Caso esteja desmarcada, ela só mudará quando o próximo descritor for alcançado."
+                },
+                "deadColor": {
+                    "name": "Cor dos tokens mortos"
+                },
+                "outline": {
+                    "name": "Contorno",
+                    "darken": "Escuro",
+                    "brighten": "Clarear"
+                },
+                "position": {
+                    "name": "Altura",
+                    "hint": "A altura é definida em relação à estrutura do token. Valores negativos a elevam; positivos, a abaixam.",
+                    "top": "Topo",
+                    "middle": "Meio",
+                    "bottom": "Base"
+                },
+                "position2": {
+                    "name": "Posição",
+                    "hint": "A posição em relação ao quadro do token."
+                },
+                "scaleToGridSize": {
+                    "name": "Dimensionar Estimativas com o Tamanho da Grade",
+                    "hint": "Dimensiona as estimativas com o tamanho da grade."
+                },
+                "gridSize": {
+                    "name": "Tamanho base da grade",
+                    "hint": "O tamanho de referência da grade para o redimensionamento. Útil para pacotes de mapas que utilizam tamanhos de grade diferentes."
+                },
+                "scaleToTokenSize": {
+                    "name": "Escalar com Tamanho do Token",
+                    "hint": "Escala o tamanho das estimativas baseado na largura do token."
+                },
+                "scaleToZoom": {
+                    "name": "Escalar com o Zoom",
+                    "hint": "Escala a estimativa com base na distância de zoom."
+                }
+            }
+        },
+        "notifications": {
+            "terms": {
+                "shown": {
+                    "singular": "exibido"
+                },
+                "hidden": {
+                    "singular": "escondido"
+                }
+            },
+            "toggleEstimate": "A estimativa de saúde de {tokenName} está sendo {term} dos jogadores."
+        },
+        "custom-system-builder": {
+            "FractionHP": {
+                "hint": "Provavelmente será {dataPath1} ou {dataPath2}."
+            },
+            "tempHP": {
+                "name": "Caminho de dados do atributo de pontos de vida temporários",
+                "hint": "Deixe em branco se o sistema não tiver um ou se você não quiser que ele seja adicionado à estimativa."
+            }
+        },
+        "cyberpunk-red-core": {
+            "unorganics": {
+                "4": "Intacto",
+                "3": "Operacional",
+                "2": "Defeituoso",
+                "0": "Desabilitado"
+            }
+        },
+        "cyphersystem": {
+            "impaired": {
+                "name": "Nível de saúde para PCs debilitados",
+                "hint": "Define o nível máximo de saúde (atual/máximo, fração 0.0 - 1.0) que pode ser relatado para um PC que está prejudicado no Caminho da Morte"
+            },
+            "debilitated": {
+                "name": "Nível de saúde para PCs Debilitados",
+                "hint": "Define o nível máximo de saúde (atual / máximo, fração 0.0 - 1.0) que pode ser relatado para um PC que está Debilitado no Caminho da Morte"
+            }
+        },
+        "draw-steel": {
+            "hideObjectHP": {
+                "name": "Ocultar estimativas de objetos",
+                "hint": "Oculta a estimativa dos objetos."
+            }
+        },
+        "DND5E": {
+            "creatureTypes": "Tipos de Criatura",
+            "customCreatureTypes": "Tipos de Criatura Personalizados"
+        },
+        "PF1": {
+            "addNonlethal": {
+                "name": "Usar Dano Não Letal",
+                "hint": "Se habilitado, dano não letal será subtraído da vida atual para a estimativa."
+            }
+        },
+        "PF2E": {
+            "staminaToHp": {
+                "name": "Pontos de Estamina na Estimativa",
+                "hint": "Adiciona Pontos de Estamina à estimativa."
+            },
+            "hideHazardHP": {
+                "name": "Ocultar estimativa de perigo",
+                "hint": "Oculta a estimativa dos Perigos."
+            },
+            "hideVehicleHP": {
+                "name": "Ocultar a estimativa do veículo",
+                "hint": "Oculta a estimativa dos veículos."
+            }
+        },
+        "numenera": {
+            "countPools": {
+                "name": "Contar Reservas Vazias",
+                "hint": "Conta reservas vazias em vez da soma dos seus valores, com a estimativa sendo alterada somente quando uma reserva for esgotada ou recuperada."
+            }
+        },
+        "starfinder": {
+            "addStamina": {
+                "name": "Contar Estamina",
+                "hint": "Com esta opção selecionada, Estamina será adicionada aos PVs para o cálculo."
+            }
+        },
+        "worldbuilding": {
+            "simpleRule": {
+                "name": "Regra de Estimativa",
+                "hint": "A fórmula JS para calcular a fração de vida do token. Altere com cautela. O padrão assume uma vida decrescente simples, por exemplo, você começa com 10/10 no seu campo de vida e reduz para 0/10 quando tomar dano."
+            }
+        },
+        "swade": {
+            "defaultWildCardMaxWounds": {
+                "name": "Máximo de Ferimentos Padrão de Carta Selvagem",
+                "hint": "Isso é usado para calcular o máximo de ferimentos que um NPC Carta Selvagem teria por padrão para estimativas."
+            }
+        }
+    }
+}

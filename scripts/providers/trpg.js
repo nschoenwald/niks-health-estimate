@@ -1,0 +1,17 @@
+import { getSetting } from "../context.js";
+import EstimationProvider from "./templates/Base.js";
+
+export default class trpgEstimationProvider extends EstimationProvider {
+	addTemp = true;
+
+	breakOnZeroMaxHP = "zero";
+
+	fraction(token) {
+		const hp = token.actor.system.attributes.hp;
+		let temp = 0;
+		if (token.actor.type === "character" && getSetting("core.addTemp")) {
+			temp = hp.temp;
+		}
+		return Math.min((temp + hp.value) / hp.max, 1);
+	}
+}

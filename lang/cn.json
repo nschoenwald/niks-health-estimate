@@ -1,0 +1,246 @@
+{
+    "NHE": {
+        "core": {
+            "custom": {
+                "FractionHP": {
+                    "name": "生命值属性数据路径",
+                    "hint": "你的游戏系统可能有着与默认不同的数据路径。如果健康评估显示不正确，请手动输入数据路径（比如actor.system.health）。"
+                },
+                "FractionMath": {
+                    "name": "生命值计算方式",
+                    "hint": "你的游戏系统的生命值计算方式可能与默认方法不同。选择你的游戏规则的生命值计算方法。",
+                    "choices": {
+                        "0": "(当前生命值)/(最大生命值)",
+                        "1": "(最大生命值-当前生命值)/(最大生命值)"
+                    }
+                }
+            },
+            "estimates": {
+                "plural": "预估值",
+                "worst": "最糟的",
+                "best": "最好的",
+                "states": {
+                    "0": "失去意识",
+                    "1": "濒死",
+                    "2": "重伤",
+                    "3": "受伤",
+                    "4": "轻伤",
+                    "5": "无伤"
+                },
+                "vehicles": {
+                    "0": "毁坏",
+                    "1": "冒火",
+                    "2": "冒烟",
+                    "3": "损坏",
+                    "4": "划伤",
+                    "5": "完好"
+                },
+                "thresholds": {
+                    "0": "毁坏",
+                    "1": "破损",
+                    "2": "功能完好"
+                }
+            },
+            "estimationSettings": {
+                "title": "健康状况设置",
+                "AddEstimate": "增加健康状况",
+                "addTable": "增加种类",
+                "default": "默认",
+                "deleteTable": "删除种类",
+                "estimate": "健康状况",
+                "prioDecrease": "降低优先级",
+                "prioIncrease": "提高优先级",
+                "ignoreColor": {
+                    "name": "忽略颜色",
+                    "hint": "忽略这个种类表的颜色并为指示物使用下一个合法的种类表的颜色。这意味着状态会比健康状况有更高的优先级，但是仍使用健康状况的颜色。"
+                }
+            },
+            "keybinds": {
+                "markDead": {
+                    "name": "标记为死亡",
+                    "hint": "将所有选中的指示物标记为死亡。如果所有已选中的指示物皆为死亡状态，则他们会被标记为生存。"
+                },
+                "dontMarkDead": {
+                    "name": "不要标记为死亡",
+                    "hint": "使NPC的生命值降为0使不会被标记为死亡(比如会被标记为失去意识)。仅当你开启{setting}设置时有效。"
+                },
+                "hideEstimates": {
+                    "name": "隐藏健康状况",
+                    "hint": "对玩家隐藏选中指示物的健康状况。若设置为“是”，隐藏的健康状况会发送至聊天，并为GM显示*号标记。"
+                }
+            },
+            "combatOnly": {
+                "name": "仅在战斗中显示",
+                "hint": "仅在战斗中显示健康状况。"
+            },
+            "showDescription": {
+                "name": "显示健康状况：用户",
+                "hint": "下列用户可以看到健康状况。",
+                "choices": {
+                    "all": "所有",
+                    "GM": "GM",
+                    "Players": "玩家",
+                    "NPC": "NPC",
+                    "PC": "PC"
+                }
+            },
+            "showDescriptionTokenType": {
+                "name": "显示健康状况：指示物",
+                "hint": "显示下列指示物的健康状况。"
+            },
+            "deathState": {
+                "name": "死亡状态显示",
+                "hint1": "当指示物受到{setting2}中指定的状态图标影响时，显示{setting}中设定的指示物。",
+                "hint2": "当指示物在战斗中被击败时，显示{setting}中设定的指示物。"
+            },
+            "deathStateName": {
+                "name": "死亡状态名称",
+                "hint": "当指示物死亡时显示的描述文本。",
+                "default": "死亡"
+            },
+            "deathMarker": {
+                "name": "死亡标记",
+                "hint": "标记死亡指示物的状态图标路径。"
+            },
+            "NPCsJustDie": {
+                "name": "NPC 立刻死亡",
+                "hint": "未被玩家选择的角色的指示物的健康状况的最后一个阶段会被{setting}替代。有关“玩家选择的角色”的更多信息，请阅读FVTT知识库里的“用户和权限”一文中的用户配置部分。"
+            },
+            "addTemp": {
+                "name": "添加临时生命值",
+                "hint": "显示描述时将临时生命值也计算在内。\n例如：启用此选项后，有临时生命值的指示物会看起来更“健康”，除非它正处于最大生命值。"
+            },
+            "breakOnZeroMaxHP": {
+                "name": "在最大 HP 为 0 的指示物上隐藏",
+                "hint": "对物品指示物很有用。"
+            },
+            "menuSettings": {
+                "behaviorSettings": {
+                    "name": "行为设置",
+                    "plural": "行为设置"
+                },
+                "styleSettings": {
+                    "name": "风格设置",
+                    "plural": "风格设置"
+                },
+                "fontSize": {
+                    "name": "字体大小",
+                    "hint": "接受任何可用的CSS字体大小属性"
+                },
+                "useColor": {
+                    "name": "使用颜色",
+                    "hint": "健康状况黑白显示。"
+                },
+                "smoothGradient": {
+                    "name": "平滑梯度",
+                    "hint": "禁用该选项会让描述的颜色仅在到达下一阶段时改变， 启用该选项则会反映健康百分比。"
+                },
+                "deadColor": {
+                    "name": "死亡指示物颜色"
+                },
+                "outline": {
+                    "name": "描线",
+                    "darken": "暗色",
+                    "brighten": "亮色"
+                },
+                "position": {
+                    "name": "高度",
+                    "hint": "设置与指示物框的相对高度。负值更高，正值更低。",
+                    "top": "顶部",
+                    "middle": "中部",
+                    "bottom": "底部"
+                },
+                "position2": {
+                    "name": "位置",
+                    "hint": "相对于指示物框架的位置。"
+                },
+                "scaleToZoom": {
+                    "name": "调整健康状况缩放",
+                    "hint": "根据缩放调整健康状况文字尺寸。"
+                }
+            }
+        },
+        "notifications": {
+            "terms": {
+                "shown": {
+                    "singular": "显示"
+                },
+                "hidden": {
+                    "singular": "隐藏"
+                }
+            },
+            "toggleEstimate": "{tokenName}的健康状况正对玩家{term}。"
+        },
+        "custom-system-builder": {
+            "FractionHP": {
+                "hint": "这大概为{dataPath1}或{dataPath2}。"
+            },
+            "tempHP": {
+                "name": "临时生命值数据路径",
+                "hint": "如果系统没有此功能、或你不希望它出现在生命预测中时，此项留空。"
+            }
+        },
+        "cyberpunk-red-core": {
+            "unorganics": {
+                "4": "未受损",
+                "3": "可运转",
+                "2": "故障",
+                "0": "报废"
+            }
+        },
+        "cyphersystem": {
+            "impaired": {
+                "name": "受伤的PC的健康状况等级",
+                "hint": "设置追踪死亡时为受伤PC显示的最大HP水平（当前 / 最大，小数点从0.0 - 1.0）"
+            },
+            "debilitated": {
+                "name": "身体虚弱的PC的健康状况等级",
+                "hint": "设置追踪死亡时为疲惫（Debilitated）PC显示的最大HP水平（当前 / 最大，小数点从0.0 - 1.0）"
+            }
+        },
+        "PF1": {
+            "addNonlethal": {
+                "name": "使用非致命伤害",
+                "hint": "启用时，非致命伤害将从当前生命值估算中扣除。"
+            }
+        },
+        "PF2E": {
+            "staminaToHp": {
+                "name": "显示耐力值",
+                "hint": "将耐力值加到健康状况内。"
+            },
+            "hideHazardHP": {
+                "name": "隐藏危害的生命值估算",
+                "hint": "隐藏危害的生命值估算。"
+            },
+            "hideVehicleHP": {
+                "name": "隐藏载具估算",
+                "hint": "隐藏载具的生命值估算。"
+            }
+        },
+        "numenera": {
+            "countPools": {
+                "name": "空属性池计数",
+                "hint": "为空属性池计数，而不是统计其值的和。评估仅会在属性池被删除或补足时更改。"
+            }
+        },
+        "starfinder": {
+            "addStamina": {
+                "name": "记录耐力",
+                "hint": "启用该选项会将耐力加到 HP 上用作计算。"
+            }
+        },
+        "worldbuilding": {
+            "simpleRule": {
+                "name": "评估规则",
+                "hint": "用来计算指示物生命值分数的 JS 公式。谨慎更改。 默认为简单的递减生命值，例如：初始生命值为 10/10，受到伤害后降为 0/10。"
+            }
+        },
+        "swade": {
+            "defaultWildCardMaxWounds": {
+                "name": "Wild Card默认最大受伤值",
+                "hint": "此选项用于计算被标记为Wild Card的NPC的默认最大受伤值。"
+            }
+        }
+    }
+}

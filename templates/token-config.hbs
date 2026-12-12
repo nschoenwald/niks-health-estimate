@@ -1,0 +1,16 @@
+<div class="tab{{#if active}} active{{/if}}" data-group="sheet" data-tab="{{moduleId}}">
+	<div class="form-group">
+		<label for="{{rootId}}-dontMarkDead">{{localize "NHE.core.keybinds.dontMarkDead.name"}}</label>
+		<div class="form-fields">
+			<input id="{{rootId}}-dontMarkDead" type="checkbox" name="flags.{{moduleId}}.dontMarkDead" data-dtype="Boolean" {{checked dontMarkDead}}>
+		</div>
+		<p class="hint">{{dontMarkDeadHint}}</p>
+	</div>
+	<div class="form-group">
+		<label for="{{rootId}}-hideHealthEstimate">{{localize "NHE.core.keybinds.hideEstimates.name"}}</label>
+		<div class="form-fields">
+			<input id="{{rootId}}-hideHealthEstimate" type="checkbox" name="flags.{{moduleId}}.hideHealthEstimate" data-dtype="Boolean" {{checked hideHealthEstimate}}>
+		</div>
+		<p class="hint">{{localize "NHE.core.keybinds.hideEstimates.hint"}}</p>
+	</div>
+</div>
