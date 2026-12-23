@@ -1,22 +1,15 @@
 import { getSetting } from "../../context.js";
+import { getByPath } from "../_shared.js";
 import EstimationProvider from "./Base.js";
 
 export default class GenericEstimationProvider extends EstimationProvider {
 	addTemp = true;
 
 	fraction(token) {
-		const FractionHP = getSetting("core.custom.FractionHP");
-		const hpPath = FractionHP ? `actor.system.${FractionHP.replace(/^(actor\.)?(system\.)?/, "")}` : "";
-		let hp;
-		if (hpPath) {
-			hp = foundry.utils.getProperty(token, hpPath);
-		} else {
-			const primaryTokenAttribute = game.system.primaryTokenAttribute;
-
-			hp = primaryTokenAttribute
-				? foundry.utils.getProperty(token, `actor.system.${primaryTokenAttribute}`)
-				: token.actor.system?.attributes?.hp || token.actor.system?.hp;
-		}
+		const hpPath = getSetting("core.custom.FractionHP") || game.system.primaryTokenAttribute || "";
+		const hp = hpPath
+			? getByPath(token, hpPath)
+			: token.actor.system?.attributes?.hp || token.actor.system?.hp;
 		let temp = 0;
 		if (getSetting("core.addTemp")) temp = Number(hp?.temp) || 0;
 

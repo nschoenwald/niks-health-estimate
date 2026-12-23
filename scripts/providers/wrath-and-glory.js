@@ -6,8 +6,6 @@ export default class wrathAndGloryEstimationProvider extends EstimationProvider 
 
 	breakOnZeroMaxHP = "zero";
 
-	organicTypes = ["agent", "threat"];
-
 	fraction(token) {
 		const hp = token.actor.system.combat.wounds;
 		let temp = 0;

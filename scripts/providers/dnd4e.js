@@ -6,8 +6,6 @@ export default class dnd4eEstimationProvider extends EstimationProvider {
 
 	breakOnZeroMaxHP = "zero";
 
-	organicTypes = ["Player Character", "NPC"];
-
 	fraction(token) {
 		const hp = token.actor.system.attributes.hp;
 		const temphp = token.actor.system.attributes.temphp;

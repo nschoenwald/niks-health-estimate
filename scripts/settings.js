@@ -16,6 +16,37 @@ function getStatusEffects() {
 }
 
 /**
+ * The look of the estimates, edited in the Style Settings. The colors of the estimates are calculated from it, see
+ * colors.js.
+ * @returns {SchemaField}
+ */
+function createStyleField() {
+	const { ArrayField, BooleanField, NumberField, SchemaField, StringField } = foundry.data.fields;
+	const number = (initial, options = {}) => new NumberField({ required: true, nullable: false, initial, ...options });
+	const choice = (initial, choices) => new StringField({ required: true, initial, choices });
+	return new SchemaField({
+		useColor: new BooleanField({ initial: true }),
+		smoothGradient: new BooleanField({ initial: true }),
+		gradient: new SchemaField({
+			colors: new ArrayField(new StringField(), { initial: ["#FF0000", "#00FF00"] }),
+			positions: new ArrayField(number(0, { min: 0, max: 1 }), { initial: [0, 1] }),
+		}),
+		mode: choice("hsl", ["bez", "rgb", "hsl", "lch"]),
+		deadColor: new StringField({ required: true, blank: false, initial: "#990000" }),
+		outline: choice("darken", ["darken", "brighten"]),
+		outlineIntensity: number(3, { min: 0, max: 10 }),
+		fontFamily: new StringField({ required: true, blank: false, initial: CONFIG.canvasTextStyle.fontFamily }),
+		fontSize: number(24, { min: 1 }),
+		position2: choice("a", ["a", "b", "c"]),
+		position: number(0),
+		scaleToGridSize: new BooleanField({ initial: false }),
+		gridSize: number(100, { min: 1 }),
+		scaleToTokenSize: new BooleanField({ initial: true }),
+		scaleToZoom: new BooleanField({ initial: false }),
+	});
+}
+
+/**
  * Register all settings except those of the system's provider.
  * @param {HealthEstimate} manager
  */
@@ -204,340 +235,5 @@ export const registerSettings = function (manager) {
 		onChange,
 	});
 
-	/* Settings for the custom menu */
-	addMenuSetting("core.menuSettings.useColor", {
-		type: Boolean,
-		default: true,
-		onChange,
-	});
-	addMenuSetting("core.menuSettings.scaleToGridSize", {
-		type: Boolean,
-		default: false,
-		onChange,
-	});
-	addMenuSetting("core.menuSettings.gridSize", {
-		type: Number,
-		default: 100,
-		onChange,
-	});
-	addMenuSetting("core.menuSettings.scaleToTokenSize", {
-		type: Boolean,
-		default: true,
-		onChange,
-	});
-	addMenuSetting("core.menuSettings.scaleToZoom", {
-		type: Boolean,
-		default: false,
-		onChange,
-	});
-	addMenuSetting("core.menuSettings.smoothGradient", {
-		type: Boolean,
-		default: true,
-		onChange,
-	});
-	addMenuSetting("core.menuSettings.gradient", {
-		type: Object,
-		default: {
-			colors: ["#FF0000", "#00FF00"],
-			positions: [0, 1],
-		},
-	});
-	addMenuSetting("core.menuSettings.mode", {
-		type: String,
-		default: "hsl",
-		choices: {
-			bez: "Bezier",
-			rgb: "RGB",
-			hsl: "HSL",
-			lch: "LCH",
-		},
-	});
-	addMenuSetting("core.menuSettings.deadColor", {
-		type: String,
-		default: "#990000",
-	});
-	addMenuSetting("core.menuSettings.outline", {
-		type: String,
-		default: "darken",
-		choices: {
-			darken: _loc("NHE.core.menuSettings.outline.darken"),
-			brighten: _loc("NHE.core.menuSettings.outline.brighten"),
-		},
-		onChange,
-	});
-	addMenuSetting("core.menuSettings.outlineIntensity", {
-		type: Number,
-		default: 3,
-	});
-	addMenuSetting("core.menuSettings.position2", {
-		type: String,
-		default: "a",
-		choices: {
-			a: _loc("NHE.core.menuSettings.position.top"),
-			b: _loc("NHE.core.menuSettings.position.middle"),
-			c: _loc("NHE.core.menuSettings.position.bottom"),
-		},
-		onChange,
-	});
-	addMenuSetting("core.menuSettings.position", {
-		type: Number,
-		default: 0,
-		onChange,
-	});
-
-	const getFonts = () => {
-		const fontSources = {
-			...CONFIG.fontDefinitions,
-			...game.settings.get("core", "fonts"),
-		};
-		const fonts = Object.keys(fontSources).reduce((acc, font) => {
-			acc[font] = font;
-			return acc;
-		}, {});
-
-		const defaultFont = CONFIG.canvasTextStyle.fontFamily;
-		if (!(defaultFont in fonts)) {
-			fonts[defaultFont] = defaultFont;
-		}
-
-		return fonts;
-	};
-	addMenuSetting("core.menuSettings.fontFamily", {
-		name: _loc("EDITOR.Font.Title"),
-		type: String,
-		default: CONFIG.canvasTextStyle.fontFamily,
-		choices: getFonts(),
-		onChange,
-	});
-	addMenuSetting("core.menuSettings.fontSize", {
-		type: Number,
-		default: 24,
-		onChange,
-	});
-
-	/* Storage for important variables. All following settings are set and read programmatically and do not have associated UI */
-	/* Default for variables.colors are pre-calculated with chroma.scale(['#F00','#0F0']).mode('hsl').colors(100)                 */
-	/* Default for variables.outline are pre-calculated by running chroma(color).darken(3) on each color in variables.colors   */
-	addMenuSetting("core.variables.colors", {
-		type: Array,
-		default: [
-			"#ff0000",
-			"#ff0500",
-			"#ff0a00",
-			"#ff0f00",
-			"#ff1500",
-			"#ff1a00",
-			"#ff1f00",
-			"#ff2400",
-			"#ff2900",
-			"#ff2e00",
-			"#ff3400",
-			"#ff3900",
-			"#ff3e00",
-			"#ff4300",
-			"#ff4800",
-			"#ff4d00",
-			"#ff5200",
-			"#ff5800",
-			"#ff5d00",
-			"#ff6200",
-			"#ff6700",
-			"#ff6c00",
-			"#ff7100",
-			"#ff7600",
-			"#ff7c00",
-			"#ff8100",
-			"#ff8600",
-			"#ff8b00",
-			"#ff9000",
-			"#ff9500",
-			"#ff9b00",
-			"#ffa000",
-			"#ffa500",
-			"#ffaa00",
-			"#ffaf00",
-			"#ffb400",
-			"#ffb900",
-			"#ffbf00",
-			"#ffc400",
-			"#ffc900",
-			"#ffce00",
-			"#ffd300",
-			"#ffd800",
-			"#ffde00",
-			"#ffe300",
-			"#ffe800",
-			"#ffed00",
-			"#fff200",
-			"#fff700",
-			"#fffc00",
-			"#fcff00",
-			"#f7ff00",
-			"#f2ff00",
-			"#edff00",
-			"#e8ff00",
-			"#e3ff00",
-			"#deff00",
-			"#d8ff00",
-			"#d3ff00",
-			"#ceff00",
-			"#c9ff00",
-			"#c4ff00",
-			"#bfff00",
-			"#b9ff00",
-			"#b4ff00",
-			"#afff00",
-			"#aaff00",
-			"#a5ff00",
-			"#a0ff00",
-			"#9bff00",
-			"#95ff00",
-			"#90ff00",
-			"#8bff00",
-			"#86ff00",
-			"#81ff00",
-			"#7cff00",
-			"#76ff00",
-			"#71ff00",
-			"#6cff00",
-			"#67ff00",
-			"#62ff00",
-			"#5dff00",
-			"#58ff00",
-			"#52ff00",
-			"#4dff00",
-			"#48ff00",
-			"#43ff00",
-			"#3eff00",
-			"#39ff00",
-			"#34ff00",
-			"#2eff00",
-			"#29ff00",
-			"#24ff00",
-			"#1fff00",
-			"#1aff00",
-			"#15ff00",
-			"#0fff00",
-			"#0aff00",
-			"#05ff00",
-			"#00ff00",
-		],
-		onChange,
-	});
-	addMenuSetting("core.variables.outline", {
-		type: Array,
-		default: [
-			"#5a0000",
-			"#5a0000",
-			"#5a0000",
-			"#5a0000",
-			"#5a0000",
-			"#5a0000",
-			"#5a0000",
-			"#5a0000",
-			"#5a0000",
-			"#5a0000",
-			"#5a0000",
-			"#5a0000",
-			"#5a0000",
-			"#5a0000",
-			"#5a0000",
-			"#5a0000",
-			"#5b0000",
-			"#5b0000",
-			"#5b0000",
-			"#5b0000",
-			"#5c0000",
-			"#5c0000",
-			"#5c0000",
-			"#5d0000",
-			"#5d0000",
-			"#5e0000",
-			"#5e0000",
-			"#5e0000",
-			"#5f0100",
-			"#5f0a00",
-			"#5f1400",
-			"#601a00",
-			"#601f00",
-			"#602500",
-			"#602900",
-			"#612e00",
-			"#613300",
-			"#613800",
-			"#613c00",
-			"#614000",
-			"#614500",
-			"#614900",
-			"#614d00",
-			"#615200",
-			"#615600",
-			"#615a00",
-			"#615e00",
-			"#616300",
-			"#606700",
-			"#606b00",
-			"#5d6d00",
-			"#596d00",
-			"#556d00",
-			"#506d00",
-			"#4c6d00",
-			"#476d00",
-			"#426c00",
-			"#3c6c00",
-			"#376c00",
-			"#326c00",
-			"#2c6c00",
-			"#256b00",
-			"#1e6b00",
-			"#136b00",
-			"#056b00",
-			"#006a00",
-			"#006a00",
-			"#006a00",
-			"#006a00",
-			"#006a00",
-			"#006900",
-			"#006900",
-			"#006900",
-			"#006900",
-			"#006800",
-			"#006800",
-			"#006800",
-			"#006800",
-			"#006800",
-			"#006700",
-			"#006700",
-			"#006700",
-			"#006700",
-			"#006700",
-			"#006700",
-			"#006600",
-			"#006600",
-			"#006600",
-			"#006600",
-			"#006600",
-			"#006600",
-			"#006600",
-			"#006600",
-			"#006600",
-			"#006600",
-			"#006600",
-			"#006600",
-			"#006600",
-			"#006600",
-			"#006600",
-		],
-		onChange,
-	});
-	addMenuSetting("core.variables.deadColor", {
-		type: String,
-		default: "#990000",
-		onChange,
-	});
-	addMenuSetting("core.variables.deadOutline", {
-		type: String,
-		default: "#340000",
-		onChange,
-	});
+	addMenuSetting("core.style", { type: createStyleField(), onChange });
 };

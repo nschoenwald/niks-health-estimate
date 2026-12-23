@@ -3,22 +3,68 @@ import { LEGACY_ID, MODULE_ID, MODULE_NAME } from "./context.js";
 const FLAGS = ["dead", "dontMarkDead", "hideHealthEstimate"];
 const KEYBINDINGS = ["markDead", "dontMarkDead", "hideEstimates"];
 
+/** The settings which were combined to "core.style" in 14.1.0. Health Estimate still has them. */
+const STYLE_PREFIX = "core.menuSettings.";
+
+/** Bring stored data up to date: first this module's own, then what's left of the original Health Estimate's. */
+export async function migrate() {
+	await migrateUser();
+	if (!game.user.isActiveGM) return;
+	try {
+		await migrateStyle(MODULE_ID);
+	} catch(err) {
+		console.warn(`${MODULE_NAME} | Could not update the Style Settings. It's tried again on the next start.`, err);
+		return;
+	}
+	await migrateFromLegacy();
+}
+
 /**
  * Copy the original Health Estimate's data once, so a world that switches to this fork keeps it. The original data is
  * left untouched, and values already set here win. World settings and flags are copied by the active GM, the display
  * setting and changed keybindings by each user.
  */
-export async function migrateFromLegacy() {
-	await migrateUser();
-	if (!game.user.isActiveGM || game.settings.get(MODULE_ID, "legacyMigrated")) return;
+async function migrateFromLegacy() {
+	if (game.settings.get(MODULE_ID, "legacyMigrated")) return;
 	try {
-		const settings = await migrateWorldSettings();
+		const settings = await migrateWorldSettings() + await migrateStyle(LEGACY_ID);
 		const flags = await migrateFlags();
 		await game.settings.set(MODULE_ID, "legacyMigrated", true);
 		if (settings || flags) ui.notifications.info(_loc("NHE.notifications.migrated", { settings, flags }));
 	} catch(err) {
 		console.warn(`${MODULE_NAME} | Copying the data of Health Estimate failed. It's tried again on the next start.`, err);
 	}
+}
+
+/**
+ * Combine the separate style settings of older versions, unless the style was saved already. The old ones are kept.
+ * @param {string} namespace	The module they belong to
+ * @returns {Promise<number>}	How many settings were copied
+ */
+async function migrateStyle(namespace) {
+	if (findStored(`${MODULE_ID}.core.style`)) return 0;
+	const { fields } = game.settings.settings.get(`${MODULE_ID}.core.style`).type;
+	const stored = Object.keys(fields).map((key) => [key, findStored(`${namespace}.${STYLE_PREFIX}${key}`)?.value]);
+	const style = convertStyle(Object.fromEntries(stored), fields);
+	const count = Object.keys(style).length;
+	if (count) await game.settings.set(MODULE_ID, "core.style", style);
+	return count;
+}
+
+/**
+ * The valid ones of the old style settings. Missing ones get their default when they are saved.
+ * @param {Record<string, any>} values
+ * @param {Record<string, DataField>} fields
+ */
+export function convertStyle(values, fields) {
+	const style = {};
+	for (const [key, value] of Object.entries(values)) {
+		if (value === undefined || value === null) continue;
+		const cleaned = fields[key].clean(value);
+		if (fields[key].validate(cleaned)) console.warn(`${MODULE_NAME} | Could not copy the style setting "${key}".`, value);
+		else style[key] = cleaned;
+	}
+	return style;
 }
 
 /**

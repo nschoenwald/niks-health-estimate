@@ -23,6 +23,16 @@ jobs:
         with:
           node-version: 22
 
+      - name: Check the version and run the tests
+        env:
+          VERSION: ${{ steps.get_version.outputs.VERSION }}
+        run: |
+          if [ "$(jq -r .version module.json)" != "$VERSION" ]; then
+            echo "::error::The tag $VERSION doesn't match the version in module.json."
+            exit 1
+          fi
+          npm test
+
       # One minified file instead of a request per script file. The repo's module.json keeps scripts/main.js for development.
       - name: Bundle scripts
         run: |

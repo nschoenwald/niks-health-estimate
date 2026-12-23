@@ -4,8 +4,6 @@ const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
 /** Base class of the module's settings windows. */
 export class BaseSettingsForm extends HandlebarsApplicationMixin(ApplicationV2) {
-	path = "core";
-
 	static DEFAULT_OPTIONS = {
 		classes: ["form", MODULE_ID],
 		position: {
@@ -40,14 +38,14 @@ export class BaseSettingsForm extends HandlebarsApplicationMixin(ApplicationV2) 
 	}
 
 	prepSelection(key) {
-		const { choices } = game.settings.settings.get(`${MODULE_ID}.${this.path}.${key}`);
+		const { choices } = game.settings.settings.get(`${MODULE_ID}.core.${key}`);
 		const { value, name, hint } = this.prepSetting(key);
 		const select = Object.entries(choices).map(([key, value]) => ({ key, value }));
 		return { select, name, hint, selected: value };
 	}
 
 	prepSetting(key) {
-		const path = `${this.path}.${key}`;
+		const path = `core.${key}`;
 		const { name, hint } = game.settings.settings.get(`${MODULE_ID}.${path}`);
 		return {
 			value: game.settings.get(MODULE_ID, path),

@@ -87,6 +87,7 @@ export default class EstimationSettings extends BaseSettingsForm {
 		div.append(
 			createInput(fields.name, inputConfig),
 			this.#createEstimatesTable(index, value.estimates),
+			...(index === 0 ? [] : [this.#createConditionsHint()]),
 			...["actorTypes", ...extraKeys, "statusEffects", "ignoreColor"].map((id) => createInput(fields[id], inputConfig))
 		);
 		if (index !== 0) div.append(this.#createTableButtons(index));
@@ -132,6 +133,13 @@ export default class EstimationSettings extends BaseSettingsForm {
 		return table;
 	}
 
+	#createConditionsHint() {
+		const hint = document.createElement("p");
+		hint.className = "hint";
+		hint.textContent = _loc("NHE.core.estimationSettings.conditionsHint");
+		return hint;
+	}
+
 	#createTableButtons(idx) {
 		const container = document.createElement("div");
 		container.classList.add("flexrow", "estimation-buttons");
@@ -145,14 +153,15 @@ export default class EstimationSettings extends BaseSettingsForm {
 			return button;
 		};
 
+		// If several tables apply, the last one wins, see Estimator#getTables
 		createButton("fas fa-chevron-up", "changePrio", {
 			prio: -1,
-			tooltip: _loc("NHE.core.estimationSettings.prioIncrease")
+			tooltip: _loc("NHE.core.estimationSettings.prioDecrease")
 		}).disabled = idx === 1;
 		createButton("fas fa-trash", "deleteTable").append(_loc("NHE.core.estimationSettings.deleteTable"));
 		createButton("fas fa-chevron-down", "changePrio", {
 			prio: 1,
-			tooltip: _loc("NHE.core.estimationSettings.prioDecrease")
+			tooltip: _loc("NHE.core.estimationSettings.prioIncrease")
 		}).disabled = idx === this.estimations.length - 1;
 		return container;
 	}

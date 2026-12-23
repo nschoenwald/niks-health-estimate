@@ -1,6 +1,8 @@
 import EstimationProvider from "./templates/Base.js";
 
 export default class shadowrun5eEstimationProvider extends EstimationProvider {
+	inanimateTypes = [...this.inanimateTypes, "ic", "sprite"];
+
 	fraction(token) {
 		switch (token.actor.type) {
 			case "character":

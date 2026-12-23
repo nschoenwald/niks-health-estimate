@@ -1,37 +1,14 @@
 /* global chroma, Grapick */
+import { calculateColors } from "../colors.js";
 import { MODULE_ID } from "../context.js";
 import { BaseSettingsForm } from "./base.js";
 
-/** Settings without a form field of the same name are saved separately, see #onSubmit. */
-const MENU_SETTINGS = [
-	"useColor",
-	"smoothGradient",
-	"gradient",
-	"deadColor",
-	"fontFamily",
-	"fontSize",
-	"position",
-	"position2",
-	"mode",
-	"outline",
-	"outlineIntensity",
-	"scaleToGridSize",
-	"gridSize",
-	"scaleToTokenSize",
-	"scaleToZoom",
-];
-const VARIABLES = ["colors", "outline", "deadColor", "deadOutline"];
+const SETTING = "core.style";
 
 /** Number of steps of the sample's animation, see niks-health-estimate.css. */
 const FRAMES = 6;
 
 export default class StyleSettings extends BaseSettingsForm {
-	path = "core.menuSettings";
-
-	/** The colors from the worst to the best estimate, and their outlines. */
-	#colors = [];
-	#outlines = [];
-
 	/** The gradient editor */
 	#grapick;
 
@@ -56,15 +33,41 @@ export default class StyleSettings extends BaseSettingsForm {
 	};
 
 	async _prepareContext(options) {
+		const style = game.settings.get(MODULE_ID, SETTING);
 		const context = {
 			deadText: game.settings.get(MODULE_ID, "core.deathStateName"),
+			gradient: style.gradient,
 			buttons: this._getButtons(),
 		};
-		for (const key of MENU_SETTINGS) {
-			const { choices } = game.settings.settings.get(`${MODULE_ID}.${this.path}.${key}`);
-			context[key] = choices ? this.prepSelection(key) : this.prepSetting(key);
+		const choices = this.#getChoices(style);
+		for (const [key, value] of Object.entries(style)) {
+			if (key === "gradient") continue;
+			const path = `NHE.core.menuSettings.${key}`;
+			context[key] = { value, choices: choices[key], name: _loc(`${path}.name`), hint: _loc(`${path}.hint`) };
 		}
+		context.fontFamily.name = _loc("EDITOR.Font.Title");
 		return context;
+	}
+
+	/** The options of all dropdowns */
+	#getChoices({ fontFamily }) {
+		const path = "NHE.core.menuSettings";
+		const fonts = [
+			...Object.keys(CONFIG.fontDefinitions),
+			...Object.keys(game.settings.get("core", "fonts")),
+			CONFIG.canvasTextStyle.fontFamily,
+			fontFamily, // Keeps a font which isn't installed anymore
+		];
+		return {
+			mode: { bez: "Bezier", rgb: "RGB", hsl: "HSL", lch: "LCH" },
+			outline: { darken: _loc(`${path}.outline.darken`), brighten: _loc(`${path}.outline.brighten`) },
+			position2: {
+				a: _loc(`${path}.position.top`),
+				b: _loc(`${path}.position.middle`),
+				c: _loc(`${path}.position.bottom`),
+			},
+			fontFamily: Object.fromEntries(fonts.map((font) => [font, font])),
+		};
 	}
 
 	/** The form field with a name */
@@ -74,14 +77,14 @@ export default class StyleSettings extends BaseSettingsForm {
 
 	async _onRender(context, options) {
 		await super._onRender(context, options);
-		this.#createGradientEditor(context.gradient.value);
+		this.#createGradientEditor(context.gradient);
 		for (const name of ["useColor", "scaleToGridSize"]) {
 			this.#field(name).addEventListener("change", () => this.#toggleFields());
 		}
-		for (const name of ["mode", "outlineMode", "outlineIntensity", "smoothGradient"]) {
+		for (const name of ["mode", "outline", "outlineIntensity", "smoothGradient", "deadColor"]) {
 			this.#field(name).addEventListener("change", () => this.#updateColors());
 		}
-		for (const name of ["useColor", "deadColor", "fontFamily", "fontSize"]) {
+		for (const name of ["fontFamily", "fontSize"]) {
 			this.#field(name).addEventListener("change", () => this.#updateSample());
 		}
 		this.#toggleFields();
@@ -111,48 +114,37 @@ export default class StyleSettings extends BaseSettingsForm {
 	/*  Colors                                      */
 	/* -------------------------------------------- */
 
-	/** The points of the gradient from left to right */
+	/** The last gradient with at least one point */
+	#gradient;
+
+	/** The points of the gradient from left to right. The last ones while all points are deleted. */
 	#getGradient() {
 		const handlers = [...this.#grapick.getHandlers()].sort((a, b) => a.position - b.position);
-		return {
+		if (handlers.length) this.#gradient = {
 			colors: handlers.map((handler) => handler.color),
 			positions: handlers.map((handler) => Math.round(handler.position) / 100),
 		};
+		return this.#gradient;
 	}
 
-	/**
-	 * Calculate the colors of the gradient.
-	 * @param {number} amount
-	 * @returns {string[]}
-	 */
-	#calculateColors(amount) {
-		const { colors, positions } = this.#getGradient();
-		if (colors.length === 1 || amount === 1) return Array(amount).fill(chroma(colors.at(-1)).hex());
-		const mode = this.#field("mode").value;
-		const scale = mode === "bez" ? chroma.bezier(colors).scale() : chroma.scale(colors).mode(mode);
-		return scale.domain(positions).colors(amount);
-	}
+	/** The colors of what's entered at the moment */
+	#colors;
 
-	/**
-	 * The outline of a color
-	 * @param {string} color
-	 * @returns {string}
-	 */
-	#getOutline(color) {
-		return chroma(color)[this.#field("outlineMode").value](Number(this.#field("outlineIntensity").value)).hex();
+	#calculateColors() {
+		this.#colors = calculateColors({
+			useColor: true,
+			gradient: this.#getGradient(),
+			mode: this.#field("mode").value,
+			smoothGradient: this.#field("smoothGradient").checked,
+			deadColor: this.#field("deadColor").value,
+			outline: this.#field("outline").value,
+			outlineIntensity: Number(this.#field("outlineIntensity").value),
+		}, game.settings.get(MODULE_ID, "core.estimations")[0].estimates.length);
 	}
 
 	#updateColors() {
-		// Keep the last colors while all points of the gradient are deleted
-		if (this.#grapick.getHandlers().length) {
-			const amount = this.#field("smoothGradient").checked
-				? 100
-				: game.settings.get(MODULE_ID, "core.estimations")[0].estimates.length;
-			this.#colors = this.#calculateColors(amount);
-		}
-		this.#outlines = this.#colors.map((color) => this.#getOutline(color));
-
-		this.element.querySelector(".gradient-example").replaceChildren(...this.#colors.map((color) => {
+		this.#calculateColors();
+		this.element.querySelector(".gradient-example").replaceChildren(...this.#colors.colors.map((color) => {
 			const span = document.createElement("span");
 			span.style.backgroundColor = color;
 			return span;
@@ -162,17 +154,16 @@ export default class StyleSettings extends BaseSettingsForm {
 
 	/** Show what the estimates will look like. */
 	#updateSample() {
+		const { colors, outlines, deadColor, deadOutline } = this.#colors;
 		const sample = this.element.querySelector(".estimate-sample");
 		sample.style.fontFamily = `"${this.#field("fontFamily").value}"`;
 		sample.style.fontSize = `${this.#field("fontSize").value}px`;
-
-		const deadColor = this.#field("deadColor").value;
 		sample.style.setProperty("--nhe-dead", deadColor);
-		sample.style.setProperty("--nhe-dead-outline", this.#getOutline(deadColor));
+		sample.style.setProperty("--nhe-dead-outline", deadOutline);
 		for (let i = 0; i < FRAMES; i++) {
-			const index = Math.round((i / (FRAMES - 1)) * (this.#colors.length - 1));
-			sample.style.setProperty(`--nhe-frame-${i}`, this.#colors[index]);
-			sample.style.setProperty(`--nhe-frame-${i}-outline`, this.#outlines[index]);
+			const index = Math.round((i / (FRAMES - 1)) * (colors.length - 1));
+			sample.style.setProperty(`--nhe-frame-${i}`, colors[index]);
+			sample.style.setProperty(`--nhe-frame-${i}-outline`, outlines[index]);
 		}
 	}
 
@@ -182,35 +173,18 @@ export default class StyleSettings extends BaseSettingsForm {
 
 	/** @this {StyleSettings} */
 	static async #reset() {
-		await this.resetSettings([
-			...MENU_SETTINGS.map((key) => `core.menuSettings.${key}`),
-			...VARIABLES.map((key) => `core.variables.${key}`),
-		]);
+		await this.resetSettings([SETTING]);
 	}
 
 	/** @this {StyleSettings} */
 	static async #onSubmit(event, form, formData) {
-		const { outlineMode, ...settings } = formData.object;
-		const updates = Object.fromEntries(Object.entries(settings).map(([key, value]) => [`core.menuSettings.${key}`, value]));
-		updates["core.menuSettings.outline"] = outlineMode;
-
-		const gradient = this.#getGradient();
-		if (gradient.colors.length) updates["core.menuSettings.gradient"] = gradient;
-
-		const { deadColor, useColor } = settings;
-		Object.assign(updates, useColor
-			? {
-				"core.variables.colors": this.#colors,
-				"core.variables.outline": this.#outlines,
-				"core.variables.deadColor": deadColor,
-				"core.variables.deadOutline": this.#getOutline(deadColor),
-			}
-			: {
-				"core.variables.colors": ["#FFFFFF"],
-				"core.variables.outline": ["#000000"],
-				"core.variables.deadColor": "#FFFFFF",
-				"core.variables.deadOutline": "#000000",
-			});
-		await this.saveSettings(updates);
+		const { deadColor, ...style } = formData.object;
+		await this.saveSettings({
+			[SETTING]: {
+				...style,
+				deadColor: deadColor || undefined, // An empty color picker resets it
+				gradient: this.#getGradient(),
+			},
+		});
 	}
 }

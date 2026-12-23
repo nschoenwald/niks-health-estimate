@@ -1,4 +1,5 @@
 import { getSetting } from "../context.js";
+import { createVehicleTable } from "./_shared.js";
 import EstimationProvider from "./templates/Base.js";
 
 const { SetField, StringField } = foundry.data.fields;
@@ -10,18 +11,7 @@ export default class dnd5eEstimationProvider extends EstimationProvider {
 
 	estimations = [
 		...this.estimations,
-		{
-			name: "Vehicles",
-			estimates: [
-				{ value: 0, label: _loc("NHE.core.estimates.vehicles.0") },
-				{ value: 20, label: _loc("NHE.core.estimates.vehicles.1") },
-				{ value: 40, label: _loc("NHE.core.estimates.vehicles.2") },
-				{ value: 60, label: _loc("NHE.core.estimates.vehicles.3") },
-				{ value: 80, label: _loc("NHE.core.estimates.vehicles.4") },
-				{ value: 100, label: _loc("NHE.core.estimates.vehicles.5") },
-			],
-			actorTypes: ["vehicle"]
-		},
+		createVehicleTable("Vehicles", ["vehicle"]),
 	];
 
 	extraEstimationFields = {
@@ -56,15 +46,15 @@ export default class dnd5eEstimationProvider extends EstimationProvider {
 		return super.breakCondition(token) || this.breakAttribute(token) === null;
 	}
 
-	getTokenEstimate(token, estimation) {
-		const { creatureTypes, customCreatureTypes } = estimation;
+	getConditions(token, table) {
+		const { creatureTypes, customCreatureTypes } = table;
 		const { value, custom } = token.actor.system.details?.type ?? {};
-
-		if (creatureTypes.size && creatureTypes.has(value)) return true;
-		if (custom && customCreatureTypes.size) {
-			const slug = custom.slugify();
-			if (customCreatureTypes.some((type) => type.slugify() === slug)) return true;
-		}
-		return super.getTokenEstimate(token, estimation);
+		const slug = custom?.slugify();
+		return [
+			...super.getConditions(token, table),
+			creatureTypes.size || customCreatureTypes.size
+				? creatureTypes.has(value) || (!!slug && customCreatureTypes.some((type) => type.slugify() === slug))
+				: null,
+		];
 	}
 }

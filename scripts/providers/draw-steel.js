@@ -1,4 +1,5 @@
 import { getSetting } from "../context.js";
+import { createVehicleTable } from "./_shared.js";
 import EstimationProvider from "./templates/Base.js";
 
 const { SetField, StringField } = foundry.data.fields;
@@ -27,18 +28,7 @@ export default class drawsteelEstimationProvider extends EstimationProvider {
 			],
 			actorTypes: ["npc", "retainer"]
 		},
-		{
-			name: "Objects",
-			estimates: [
-				{ value: 0, label: _loc("NHE.core.estimates.vehicles.0") },
-				{ value: 20, label: _loc("NHE.core.estimates.vehicles.1") },
-				{ value: 40, label: _loc("NHE.core.estimates.vehicles.2") },
-				{ value: 60, label: _loc("NHE.core.estimates.vehicles.3") },
-				{ value: 80, label: _loc("NHE.core.estimates.vehicles.4") },
-				{ value: 100, label: _loc("NHE.core.estimates.vehicles.5") },
-			],
-			actorTypes: ["object"]
-		},
+		createVehicleTable("Objects", ["object"]),
 		{
 			name: "Unconscious",
 			ignoreColor: true,
@@ -58,8 +48,6 @@ export default class drawsteelEstimationProvider extends EstimationProvider {
 	};
 
 	filteredTypes = ["party"];
-
-	organicTypes = ["hero", "npc", "retainer"];
 
 	vehicleTypes = ["object"];
 
@@ -87,11 +75,12 @@ export default class drawsteelEstimationProvider extends EstimationProvider {
 		return token.actor.system.stamina.max;
 	}
 
-	getTokenEstimate(token, estimation) {
-		const { keywords } = estimation;
-		const { keywords: kw } = token.actor.system;
-
-		if (kw && keywords.size && keywords.intersects(kw)) return true;
-		return super.getTokenEstimate(token, estimation);
+	getConditions(token, table) {
+		const { keywords } = table;
+		const { keywords: tokenKeywords } = token.actor.system;
+		return [
+			...super.getConditions(token, table),
+			keywords.size ? !!tokenKeywords && keywords.intersects(new Set(tokenKeywords)) : null,
+		];
 	}
 }

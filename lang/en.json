@@ -64,6 +64,7 @@
                 "actorTypes": "Actor Types",
                 "estimate": "Estimate",
                 "statusEffects": "Status Effects",
+                "conditionsHint": "The table applies to tokens which match everything set below. Within a list, one match is enough. If several tables apply, the last one wins.",
                 "prioDecrease": "Decrease Priority",
                 "prioIncrease": "Increase Priority",
                 "ignoreColor": {
@@ -130,7 +131,7 @@
             },
             "NPCsJustDie": {
                 "name": "NPCs Just Die",
-                "hint": "NPCs are shown as Dead when they reach their last health stage."
+                "hint": "NPCs are shown as Dead when they have no hit points left."
             },
             "addTemp": {
                 "name": "Add Temporary Health",
@@ -218,6 +219,7 @@
                 "shown": "The estimates of {count} tokens are now shown to players.",
                 "hidden": "The estimates of {count} tokens are now hidden from players."
             },
+            "wrongPath": "No token on this scene has hit points at \"{path}\". Check the data path in the settings of Nik's Health Estimate.",
             "legacyActive": "Nik's Health Estimate is turned off because the original Health Estimate is active. Use only one of the two.",
             "migrated": "Nik's Health Estimate copied your data from Health Estimate: {settings} settings, {flags} tokens and actors."
         },

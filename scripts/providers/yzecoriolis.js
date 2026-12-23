@@ -1,3 +1,4 @@
+import { createVehicleTable } from "./_shared.js";
 import EstimationProvider from "./templates/Base.js";
 
 export default class yzecoriolisEstimationProvider extends EstimationProvider {
@@ -5,26 +6,21 @@ export default class yzecoriolisEstimationProvider extends EstimationProvider {
 
 	estimations = [
 		...this.estimations,
-		{
-			name: "Ships",
-			estimates: [
-				{ value: 0, label: _loc("NHE.core.estimates.vehicles.0") },
-				{ value: 20, label: _loc("NHE.core.estimates.vehicles.1") },
-				{ value: 40, label: _loc("NHE.core.estimates.vehicles.2") },
-				{ value: 60, label: _loc("NHE.core.estimates.vehicles.3") },
-				{ value: 80, label: _loc("NHE.core.estimates.vehicles.4") },
-				{ value: 100, label: _loc("NHE.core.estimates.vehicles.5") },
-			],
-			actorTypes: ["ship"]
-		},
+		createVehicleTable("Ships", ["ship"]),
 	];
 
+	/** Hull Points for ships, Hit Points for everything else. */
+	getResource(token) {
+		const { hitPoints, hullPoints } = token.actor.system;
+		return token.actor.type === "ship" ? hullPoints : hitPoints;
+	}
+
+	breakAttribute(token) {
+		return this.getResource(token)?.max;
+	}
+
 	fraction(token) {
-		const type = token.actor.type;
-		let hp;
-		if (type === "ship") {
-			hp = token.actor.system.hullPoints;
-		} else hp = token.actor.system.hitPoints;
+		const hp = this.getResource(token);
 		return hp.value / hp.max;
 	}
 }

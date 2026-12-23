@@ -29,6 +29,8 @@ export default class cyberpunkRedCoreEstimationProvider extends EstimationProvid
 
 	filteredTypes = ["container"];
 
+	inanimateTypes = [...this.inanimateTypes, "blackice", "demon"];
+
 	fraction(token) {
 		let hp;
 		if (token.actor.system.derivedStats) {

@@ -64,6 +64,7 @@
                 "actorTypes": "Akteurtypen",
                 "estimate": "Schätzung",
                 "statusEffects": "Statuseffekte",
+                "conditionsHint": "Die Tabelle gilt für Tokens, auf die alles zutrifft, was unten eingestellt ist. Innerhalb einer Liste genügt ein Treffer. Gelten mehrere Tabellen, gewinnt die letzte.",
                 "prioDecrease": "Priorität verringern",
                 "prioIncrease": "Priorität erhöhen",
                 "ignoreColor": {
@@ -130,7 +131,7 @@
             },
             "NPCsJustDie": {
                 "name": "NSC sterben sofort",
-                "hint": "NSC werden als tot angezeigt, wenn sie ihre letzte Gesundheitsstufe erreichen."
+                "hint": "NSC werden als tot angezeigt, wenn sie keine Trefferpunkte mehr haben."
             },
             "addTemp": {
                 "name": "Temporäre Trefferpunkte einrechnen",
@@ -218,6 +219,7 @@
                 "shown": "Die Schätzungen von {count} Token sind für Spieler jetzt sichtbar.",
                 "hidden": "Die Schätzungen von {count} Token sind für Spieler jetzt verborgen."
             },
+            "wrongPath": "Kein Token auf dieser Szene hat Trefferpunkte unter \"{path}\". Prüfe den Datenpfad in den Einstellungen von Nik's Health Estimate.",
             "legacyActive": "Nik's Health Estimate ist ausgeschaltet, weil das ursprüngliche Health Estimate aktiv ist. Verwende nur eines der beiden.",
             "migrated": "Nik's Health Estimate hat deine Daten von Health Estimate übernommen: {settings} Einstellungen, {flags} Token und Akteure."
         },

@@ -1,0 +1,10 @@
+{
+  "name": "niks-health-estimate",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "npx -y eslint@9.15.0 .",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "build": "./tools/build.sh"
+  }
+}

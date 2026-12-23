@@ -1,4 +1,5 @@
 import { getSetting } from "../context.js";
+import { createVehicleTable } from "./_shared.js";
 import EstimationProvider from "./templates/Base.js";
 
 const { SetField, StringField } = foundry.data.fields;
@@ -16,18 +17,7 @@ export default class swadeEstimationProvider extends EstimationProvider {
 				{ value: 100, label: _loc("NHE.core.estimates.states.5") },
 			],
 		},
-		{
-			name: "Vehicles",
-			estimates: [
-				{ value: 0, label: _loc("NHE.core.estimates.vehicles.0") },
-				{ value: 20, label: _loc("NHE.core.estimates.vehicles.1") },
-				{ value: 40, label: _loc("NHE.core.estimates.vehicles.2") },
-				{ value: 60, label: _loc("NHE.core.estimates.vehicles.3") },
-				{ value: 80, label: _loc("NHE.core.estimates.vehicles.4") },
-				{ value: 100, label: _loc("NHE.core.estimates.vehicles.5") },
-			],
-			actorTypes: ["vehicle"]
-		},
+		createVehicleTable("Vehicles", ["vehicle"]),
 	];
 
 	extraEstimationFields = {
@@ -62,11 +52,12 @@ export default class swadeEstimationProvider extends EstimationProvider {
 		};
 	}
 
-	getTokenEstimate(token, estimation) {
-		const { swid } = estimation;
-
-		if (swid.size && token.actor.items.some((i) => swid.has(i.system.swid))) return true;
-		return super.getTokenEstimate(token, estimation);
+	getConditions(token, table) {
+		const { swid } = table;
+		return [
+			...super.getConditions(token, table),
+			swid.size ? token.actor.items.some((i) => swid.has(i.system.swid)) : null,
+		];
 	}
 
 	tokenEffects(token) {

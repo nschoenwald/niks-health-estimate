@@ -2,6 +2,29 @@
 
 All notable changes to this project will be documented in this file.
 
+## [14.1.0] - 2026-12-23
+
+Requires Foundry 14.371 or newer.
+
+### Added
+- **Starfinder 2e:** stamina, tables for creature traits, and hiding hazards and vehicles, like in Pathfinder 2e.
+- **Color Names:** the GM sees an asterisk (*) after the names of tokens whose estimates are hidden from players.
+- **Data path to the hit points:** you get a warning if no token on the scene has hit points there. Short paths like `attributes.hp` now also work in PbtA and Custom System Builder.
+- Other modules can add support for more game systems, see the README.
+
+### Changed
+- **Tables with several conditions** now apply only to tokens that meet all of them, e.g. undead that are bloodied. Before, a matching creature type, trait, keyword or condition could be enough. Check your tables if you combined conditions, and split those that should apply to either one.
+- **Style Settings** are saved as one setting. Your current style is taken over when a GM logs in.
+
+### Fixed
+- **Dead NPCs** are shown as dead in many more systems, e.g. Shadowdark and Mörk Borg, and "Mark as Dead" works there.
+- **NPCs Just Die** also works with tables that don't start at 0%, e.g. in Splittermond. Creatures with thousands of hit points no longer count as dead with their last few.
+- **Estimation Settings:** the buttons for increasing and decreasing the priority of a table were swapped.
+- **Color gradient:** the positions of the first and last color now count.
+- **Death Marker:** in systems without their own "dead" condition, tokens with this icon are now shown as dead, as the setting says.
+- **Coriolis:** "Hide Estimates on Tokens" works.
+- **3D Canvas:** changing the style frees the memory of the old texts.
+
 ## [14.0.0] - 2026-12-12
 
 First release of Nik's Health Estimate, a fork of Health Estimate 36.2.3 by mclemente and Shylight.

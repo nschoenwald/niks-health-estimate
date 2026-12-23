@@ -1,3 +1,4 @@
+import { createConditionTable } from "./_shared.js";
 import EstimationProvider from "./templates/Base.js";
 
 export default class crucibleEstimationProvider extends EstimationProvider {
@@ -5,27 +6,15 @@ export default class crucibleEstimationProvider extends EstimationProvider {
 
 	estimations = [
 		...this.estimations,
-		{
-			// Same idea for Broken (Morale at 0), unless the Actor is already Insane.
-			name: _loc("ACTIVE_EFFECT.STATUSES.Broken"),
-			ignoreColor: true,
-			estimates: [{ value: 100, label: _loc("ACTIVE_EFFECT.STATUSES.Broken") }],
-			statusEffects: ["broken"]
-		},
-		{
-			// Overrides the label (but not the color) whenever the Actor has gone Insane, since Madness
-			// filling up is just as incapacitating as Health/Wounds running out, but uses a separate pool.
-			name: _loc("ACTIVE_EFFECT.STATUSES.Insane"),
-			ignoreColor: true,
-			estimates: [{ value: 100, label: _loc("ACTIVE_EFFECT.STATUSES.Insane") }],
-			statusEffects: ["insane"]
-		}
+		// Same idea for Broken (Morale at 0), unless the Actor is already Insane.
+		createConditionTable(_loc("ACTIVE_EFFECT.STATUSES.Broken"), ["broken"]),
+		// Overrides the label (but not the color) whenever the Actor has gone Insane, since Madness
+		// filling up is just as incapacitating as Health/Wounds running out, but uses a separate pool.
+		createConditionTable(_loc("ACTIVE_EFFECT.STATUSES.Insane"), ["insane"])
 	];
 
+	// Group actors have no resources at all
 	filteredTypes = ["group"];
-
-	// Only Heroes and Adversaries track Health/Wounds & Morale/Madness. Group actors have no resources at all.
-	organicTypes = ["hero", "adversary"];
 
 	breakAttribute(token) {
 		return token.actor.system.resources.health.max;

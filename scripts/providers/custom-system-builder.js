@@ -1,13 +1,14 @@
 import { getSetting } from "../context.js";
+import { getByPath } from "./_shared.js";
 import EstimationProvider from "./templates/Base.js";
 
 export default class CustomSystemBuilderEstimationProvider extends EstimationProvider {
 	fraction(token) {
 		const hpPath = getSetting("core.custom.FractionHP");
 		const hp =
-			foundry.utils.getProperty(token, hpPath) || token.actor.system.attributes?.hp || token.actor.system.hp;
+			getByPath(token, hpPath) || token.actor.system.attributes?.hp || token.actor.system.hp;
 		const thpPath = getSetting("custom-system-builder.tempHP");
-		const temp = thpPath && token.actor.type === "character" ? Number(foundry.utils.getProperty(token, thpPath)?.temp) || 0 : 0;
+		const temp = thpPath && token.actor.type === "character" ? Number(getByPath(token, thpPath)?.temp) || 0 : 0;
 
 		this._checkValidHP(token, hp, hpPath);
 		const FractionMath = getSetting("core.custom.FractionMath");

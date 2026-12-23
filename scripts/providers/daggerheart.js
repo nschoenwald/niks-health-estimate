@@ -31,8 +31,6 @@ export default class daggerheartEstimationProvider extends EstimationProvider {
 
 	filteredTypes = ["environment", "npc", "party"];
 
-	organicTypes = ["character", "adversary", "companion"];
-
 	/** Hit Points for characters and adversaries, Stress for companions. */
 	getResource(token) {
 		const { hitPoints, stress } = token.actor.system.resources;

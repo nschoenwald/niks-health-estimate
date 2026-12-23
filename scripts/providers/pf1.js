@@ -1,4 +1,5 @@
 import { getSetting } from "../context.js";
+import { createConditionTable } from "./_shared.js";
 import EstimationProvider from "./templates/Base.js";
 
 export default class pf1EstimationProvider extends EstimationProvider {
@@ -8,18 +9,8 @@ export default class pf1EstimationProvider extends EstimationProvider {
 
 	estimations = [
 		...this.estimations,
-		{
-			name: _loc("PF1.Condition.staggered"),
-			ignoreColor: true,
-			estimates: [{ value: 100, label: _loc("PF1.Condition.staggered") }],
-			statusEffects: ["staggered"]
-		},
-		{
-			name: _loc("PF1.Condition.dying"),
-			ignoreColor: true,
-			estimates: [{ value: 100, label: _loc("PF1.Condition.dying") }],
-			statusEffects: ["dying"]
-		},
+		createConditionTable(_loc("PF1.Condition.staggered"), ["staggered"]),
+		createConditionTable(_loc("PF1.Condition.dying"), ["dying"]),
 	];
 
 	fraction(token) {

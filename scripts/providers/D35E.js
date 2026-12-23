@@ -1,4 +1,5 @@
 import { getSetting } from "../context.js";
+import { createConditionTable, createVehicleTable } from "./_shared.js";
 import EstimationProvider from "./templates/Base.js";
 
 const { SetField, StringField } = foundry.data.fields;
@@ -10,36 +11,10 @@ export default class D35EEstimationProvider extends EstimationProvider {
 
 	estimations = [
 		...this.estimations,
-		{
-			name: "Objects",
-			estimates: [
-				{ value: 0, label: _loc("NHE.core.estimates.vehicles.0") },
-				{ value: 20, label: _loc("NHE.core.estimates.vehicles.1") },
-				{ value: 40, label: _loc("NHE.core.estimates.vehicles.2") },
-				{ value: 60, label: _loc("NHE.core.estimates.vehicles.3") },
-				{ value: 80, label: _loc("NHE.core.estimates.vehicles.4") },
-				{ value: 100, label: _loc("NHE.core.estimates.vehicles.5") },
-			],
-			actorTypes: ["object"]
-		},
-		{
-			name: _loc("D35E.Disabled"),
-			ignoreColor: true,
-			estimates: [{ value: 100, label: _loc("D35E.Disabled") }],
-			statusEffects: ["disabled"]
-		},
-		{
-			name: _loc("D35E.Staggered"),
-			ignoreColor: true,
-			estimates: [{ value: 100, label: _loc("D35E.Staggered") }],
-			statusEffects: ["staggered"]
-		},
-		{
-			name: _loc("D35E.Unconscious"),
-			ignoreColor: true,
-			estimates: [{ value: 100, label: _loc("D35E.Unconscious") }],
-			statusEffects: ["unconscious"]
-		},
+		createVehicleTable("Objects", ["object"]),
+		createConditionTable(_loc("D35E.Disabled"), ["disabled"]),
+		createConditionTable(_loc("D35E.Staggered"), ["staggered"]),
+		createConditionTable(_loc("D35E.Unconscious"), ["unconscious"]),
 	];
 
 	extraEstimationFields = {
@@ -57,8 +32,6 @@ export default class D35EEstimationProvider extends EstimationProvider {
 	};
 
 	filteredTypes = ["trap"];
-
-	organicTypes = ["character", "npc"];
 
 	vehicleTypes = ["object"];
 
@@ -84,13 +57,15 @@ export default class D35EEstimationProvider extends EstimationProvider {
 		};
 	}
 
-	getTokenEstimate(token, estimation) {
-		const { creatureTypes, customCreatureTypes } = estimation;
+	getConditions(token, table) {
+		const { creatureTypes, customCreatureTypes } = table;
 		const { type } = token.actor.system.details;
-		const types = new Set(type ? type.split(",").map((type) => type.trim()) : "");
-
-		if (creatureTypes.size && creatureTypes.intersects(types)) return true;
-		if (customCreatureTypes.size && customCreatureTypes.intersects(types)) return true;
-		return super.getTokenEstimate(token, estimation);
+		const types = new Set(type ? type.split(",").map((type) => type.trim()) : []);
+		return [
+			...super.getConditions(token, table),
+			creatureTypes.size || customCreatureTypes.size
+				? creatureTypes.intersects(types) || customCreatureTypes.intersects(types)
+				: null,
+		];
 	}
 }

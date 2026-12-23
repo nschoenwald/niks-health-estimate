@@ -1,3 +1,4 @@
+import { createVehicleTable } from "./_shared.js";
 import EstimationProvider from "./templates/Base.js";
 
 export default class starwarsffgEstimationProvider extends EstimationProvider {
@@ -5,18 +6,7 @@ export default class starwarsffgEstimationProvider extends EstimationProvider {
 
 	estimations = [
 		...this.estimations,
-		{
-			name: "Vehicles",
-			estimates: [
-				{ value: 0, label: _loc("NHE.core.estimates.vehicles.0") },
-				{ value: 20, label: _loc("NHE.core.estimates.vehicles.1") },
-				{ value: 40, label: _loc("NHE.core.estimates.vehicles.2") },
-				{ value: 60, label: _loc("NHE.core.estimates.vehicles.3") },
-				{ value: 80, label: _loc("NHE.core.estimates.vehicles.4") },
-				{ value: 100, label: _loc("NHE.core.estimates.vehicles.5") },
-			],
-			actorTypes: ["vehicle"]
-		},
+		createVehicleTable("Vehicles", ["vehicle"]),
 	];
 
 	filteredTypes = ["hazard"];

@@ -72,11 +72,14 @@ export default class EstimationProvider {
 	filteredTypes = [];
 
 	/**
-	 * Actor types that should use the DeathStateName.
-	 * This is to avoid vehicles being labeled as "Dead".
+	 * Actor types that are never shown as dead, in lower case. Everything else can die, also the types of systems without
+	 * a provider of their own.
 	 * @type {string[]}
 	 */
-	organicTypes = ["character", "pc", "monster", "mook", "npc", "familiar", "traveller", "animal"]; // There must be a better way
+	inanimateTypes = [
+		"container", "deployable", "drone", "hazard", "light", "loot", "mech", "object", "robot", "ship", "spacecraft",
+		"space-object", "starship", "trap", "vehicle", "vehicles",
+	];
 
 	/**
 	 * Sets if the setting will be visible in the module's settings
@@ -133,6 +136,15 @@ export default class EstimationProvider {
 	}
 
 	/**
+	 * Whether the token can be shown as dead. Vehicles and objects can't.
+	 * @param {Token} token
+	 * @returns {Boolean}
+	 */
+	canDie(token) {
+		return !this.isVehicle(token) && !this.inanimateTypes.includes(token.actor.type.toLowerCase());
+	}
+
+	/**
 	 * Whether the token shouldn't show an estimate.
 	 * @param {Token} token
 	 * @returns {Boolean}
@@ -161,20 +173,43 @@ export default class EstimationProvider {
 	}
 
 	/**
-	 * Bespoke logic to filter valid estimations for the token.
+	 * Whether a table of estimates applies to the token: it has conditions, and the token meets all of them.
 	 * @param {Token} token
-	 * @param {Object} estimation
+	 * @param {Object} table
 	 * @returns {Boolean}
 	 *
-	 * @see HealthEstimate.getTokenEstimate
+	 * @see Estimator.getTables
 	 */
-	getTokenEstimate(token, estimation) {
-		const { actorTypes, statusEffects } = estimation;
-		if (!actorTypes.size && !statusEffects.size) return false;
-		if (actorTypes.size && !actorTypes.has(token.actor.type)) return false;
-		if (statusEffects.size && !statusEffects.intersects(token.actor.statuses)) return false;
+	matchesTable(token, table) {
+		const conditions = this.getConditions(token, table).filter((condition) => condition !== null);
+		return conditions.length > 0 && conditions.every(Boolean);
+	}
 
-		return true;
+	/**
+	 * Check each kind of condition of a table. Systems add their own ones.
+	 * @param {Token} token
+	 * @param {Object} table
+	 * @returns {(Boolean|null)[]}	`null` for a condition that isn't set in this table
+	 *
+	 * @see dnd5eEstimationProvider
+	 */
+	getConditions(token, { actorTypes, statusEffects }) {
+		return [
+			actorTypes.size ? actorTypes.has(token.actor.type) : null,
+			statusEffects.size ? this.hasStatus(token, statusEffects) : null,
+		];
+	}
+
+	/**
+	 * Whether the token has at least one of the status effects.
+	 * @param {Token} token
+	 * @param {Set<string>} statusEffects
+	 * @returns {Boolean}
+	 *
+	 * @see pf2eEstimationProvider
+	 */
+	hasStatus(token, statusEffects) {
+		return statusEffects.intersects(token.actor.statuses);
 	}
 
 	/**

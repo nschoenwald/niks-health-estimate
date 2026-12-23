@@ -1,8 +1,10 @@
 import { getSetting } from "../context.js";
+import { createVehicleTable } from "./_shared.js";
 import EstimationProvider from "./templates/Base.js";
 
 const { SetField, StringField } = foundry.data.fields;
 
+/** Pathfinder 2e and Starfinder 2e, which share their code. */
 export default class pf2eEstimationProvider extends EstimationProvider {
 	addTemp = true;
 
@@ -10,18 +12,7 @@ export default class pf2eEstimationProvider extends EstimationProvider {
 
 	estimations = [
 		...this.estimations,
-		{
-			name: "Vehicles & Hazards",
-			estimates: [
-				{ value: 0, label: _loc("NHE.core.estimates.vehicles.0") },
-				{ value: 20, label: _loc("NHE.core.estimates.vehicles.1") },
-				{ value: 40, label: _loc("NHE.core.estimates.vehicles.2") },
-				{ value: 60, label: _loc("NHE.core.estimates.vehicles.3") },
-				{ value: 80, label: _loc("NHE.core.estimates.vehicles.4") },
-				{ value: 100, label: _loc("NHE.core.estimates.vehicles.5") },
-			],
-			actorTypes: ["vehicle", "hazard"]
-		},
+		createVehicleTable("Vehicles & Hazards", ["vehicle", "hazard"]),
 	];
 
 	extraEstimationFields = {
@@ -47,14 +38,14 @@ export default class pf2eEstimationProvider extends EstimationProvider {
 			max = token.actor.hitPoints.max ?? 5 * game.actors.get(master.id).system.details.level.value;
 		}
 		const temp = getSetting("core.addTemp") && hp.temp ? hp.temp : 0;
-		const sp = game.settings.get("pf2e", "staminaVariant") && getSetting("PF2E.staminaToHp") && hp.sp
+		const sp = game.settings.get(game.system.id, "staminaVariant") && getSetting("PF2E.staminaToHp") && hp.sp
 			? hp.sp
 			: { value: 0, max: 0 };
 		return Math.min((hp.value + sp.value + temp) / (max + sp.max), 1);
 	}
 
 	refreshToken(token, flags) {
-		if (!flags.refreshDistanceLabel || this.parent.settings.position !== "a") return;
+		if (!flags.refreshDistanceLabel || this.parent.settings.style.position2 !== "a") return;
 		const { distanceDisplay } = game.pf2e.settings;
 		const label = this.parent.getLabel(token);
 		if (distanceDisplay && label?.visible) {
@@ -89,12 +80,16 @@ export default class pf2eEstimationProvider extends EstimationProvider {
 			|| super.breakCondition(token);
 	}
 
-	getTokenEstimate(token, estimation) {
-		const { creatureTraits, statusEffects } = estimation;
-		const { traits } = token.actor;
+	/** Conditions are items in this system. */
+	hasStatus(token, statusEffects) {
+		return token.actor.hasCondition(...statusEffects) || super.hasStatus(token, statusEffects);
+	}
 
-		if (statusEffects.size && token.actor.hasCondition(...statusEffects)) return true;
-		if (creatureTraits.size && creatureTraits.intersects(traits)) return true;
-		return super.getTokenEstimate(token, estimation);
+	getConditions(token, table) {
+		const { creatureTraits } = table;
+		return [
+			...super.getConditions(token, table),
+			creatureTraits.size ? creatureTraits.intersects(token.actor.traits) : null,
+		];
 	}
 }

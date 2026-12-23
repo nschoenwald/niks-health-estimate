@@ -14,10 +14,11 @@ bug fixes and better performance. See [What's different from Health Estimate](#w
 
 ## Compatibility
 
-- **Foundry VTT**: V14 (14.370 or newer)
+- **Foundry VTT**: V14 (14.371 or newer)
 - **Systems**: more than 50, with their own rules for hit points, vehicles or conditions, among them D&D 5e, Pathfinder
-  1 and 2, Starfinder, Savage Worlds, Daggerheart, Draw Steel and Cyberpunk RED. Other systems work if they store
-  current and maximum hit points: if the estimates aren't right, enter the data path in the module settings.
+  1 and 2, Starfinder 1 and 2, Savage Worlds, Daggerheart, Draw Steel and Cyberpunk RED. Other systems work if they store
+  current and maximum hit points: if the estimates aren't right, enter the data path in the module settings, for
+  example `attributes.hp`. You get a warning if no token on the scene has hit points there.
 - **Languages**: English and German, plus the community's translations of Health Estimate into eleven other languages.
   Texts which aren't translated are shown in English.
 - **Health Estimate**: don't run both. Nik's Health Estimate turns itself off while Health Estimate is active.
@@ -41,20 +42,23 @@ compendiums aren't changed.
 |---|---|
 | **On Mouse Hover** | Shows the estimate of the token under the mouse, or of all tokens while they are highlighted (Alt). |
 | **Always Display** | Shows the estimates of all tokens you can see. |
-| **Color Names** | Colors the tokens' names instead of showing a text. |
+| **Color Names** | Colors the tokens' names instead of showing a text. For the GM, names of tokens with hidden estimates get an asterisk (*). |
 | **Never Display** | Turns the estimates off for you. |
 
 ### Behavior Settings (GM)
 
 - Show the estimates to everyone, only GMs or only players, for all tokens, player characters or NPCs.
 - Show them only in combat.
-- Show dead tokens with their own text: NPCs at 0 hit points, and tokens marked as defeated.
+- Show dead tokens with their own text: NPCs at 0 hit points, and tokens marked as defeated. Vehicles and objects never
+  count as dead.
 
 ### Estimation Settings (GM)
 
 Edit the texts and the percentages they stand for. Add more tables for certain actor types, status effects and, in some
-systems, creature types. If several tables fit a token, the last one wins. Tables with **Ignore Color** replace only the
-text and keep the color of the other table.
+systems, creature types. A table with several of these conditions applies only to tokens that meet all of them, e.g.
+undead that are bloodied. Within one list, a single match is enough. If several tables fit a token, the last one wins:
+move a table down to increase its priority. Tables with **Ignore Color** replace only the text and keep the color of the
+other table.
 
 ### Style Settings (GM)
 
@@ -98,6 +102,27 @@ In Foundry's **Add-on Modules** tab, click **Install Module** and paste this man
 ```
 https://github.com/nschoenwald/niks-health-estimate/releases/latest/download/module.json
 ```
+
+---
+
+## For developers
+
+Other modules can add or replace the support for a game system:
+
+```js
+Hooks.once("niks-health-estimate.registerProviders", (api) => {
+  api.registerProvider("my-system", class extends api.EstimationProvider {
+    fraction(token) {
+      const { value, max } = token.actor.system.health;
+      return value / max;
+    }
+  });
+});
+```
+
+`fraction` returns the health between 0 and 1. Everything else is optional and described in
+[Base.js](scripts/providers/templates/Base.js). After Foundry's `setup` hook, `game.modules.get("niks-health-estimate").api`
+also has `getEstimation(token)` and `getLabel(token)`.
 
 ---
 
