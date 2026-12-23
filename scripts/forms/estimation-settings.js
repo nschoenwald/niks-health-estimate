@@ -1,3 +1,5 @@
+/* global chroma */
+import { calculateColors, getStageColorIndex, hasOwnColors } from "../colors.js";
 import { getManager, MODULE_ID } from "../context.js";
 import { BaseSettingsForm } from "./base.js";
 
@@ -100,8 +102,14 @@ export default class EstimationSettings extends BaseSettingsForm {
 		table.insertRow().innerHTML = `
 			<th>${_loc("NHE.core.estimationSettings.estimate")}</th>
 			<th>%</th>
+			<th class="color-cell">${_loc("NHE.core.estimationSettings.color")}</th>
 			<th class="delete-cell"></th>
 		`;
+
+		// The color column is always there, so hidden colors aren't lost when saving
+		const style = game.settings.get(MODULE_ID, "core.style");
+		table.classList.toggle("no-colors", !hasOwnColors(style));
+		const { colors } = calculateColors(style, this.estimations[0].estimates.length);
 
 		// The inputs are numbered in the order in which they are shown, see #readForm
 		estimates.sort((a, b) => a.value - b.value).forEach((estimate, i) => {
@@ -110,6 +118,15 @@ export default class EstimationSettings extends BaseSettingsForm {
 			row.insertCell().append(
 				createNumberInput({ name: `${index}.estimates.${i}.value`, value: estimate.value, min: 0, max: 100 })
 			);
+			const colorCell = row.insertCell();
+			colorCell.className = "color-cell";
+			const picker = foundry.applications.elements.HTMLColorPickerElement.create({
+				name: `${index}.estimates.${i}.color`,
+				value: estimate.color ?? "",
+			});
+			// Without a color of its own, the estimate has the one of the gradient
+			picker.setAttribute("placeholder", colors[getStageColorIndex(i, estimates.length, colors.length)]);
+			colorCell.append(picker);
 			const deleteCell = row.insertCell();
 			deleteCell.className = "delete-cell";
 			// A table needs at least one estimate
@@ -123,7 +140,7 @@ export default class EstimationSettings extends BaseSettingsForm {
 		});
 
 		table.insertRow().innerHTML = `
-			<td colspan="3" class="add-cell">
+			<td colspan="4" class="add-cell">
 				<a data-action="addEstimation" data-table="${index}">
 					<i class="fas fa-plus" inert></i>
 					${_loc("NHE.core.estimationSettings.AddEstimate")}
@@ -190,8 +207,9 @@ export default class EstimationSettings extends BaseSettingsForm {
 			return {
 				...estimation,
 				...args,
-				estimates: Object.values(estimates).map(({ label, value }) => ({
+				estimates: Object.values(estimates).map(({ color, label, value }) => ({
 					label: label ?? "",
+					color: color && chroma.valid(color) ? chroma(color).hex("rgb") : "",
 					value: Math.clamp(Number(value) || 0, 0, 100)
 				}))
 			};

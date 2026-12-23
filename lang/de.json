@@ -63,6 +63,7 @@
                 "deleteTable": "Tabelle löschen",
                 "actorTypes": "Akteurtypen",
                 "estimate": "Schätzung",
+                "color": "Farbe",
                 "statusEffects": "Statuseffekte",
                 "conditionsHint": "Die Tabelle gilt für Tokens, auf die alles zutrifft, was unten eingestellt ist. Innerhalb einer Liste genügt ein Treffer. Gelten mehrere Tabellen, gewinnt die letzte.",
                 "prioDecrease": "Priorität verringern",
@@ -166,7 +167,7 @@
                 },
                 "smoothGradient": {
                     "name": "Weicher Farbverlauf",
-                    "hint": "Ist diese Einstellung aus, wechselt die Farbe nur mit der nächsten Beschreibung. Ist sie an, zeigt die Farbe den genauen Anteil der Trefferpunkte."
+                    "hint": "Ist diese Einstellung aus, wechselt die Farbe nur mit der nächsten Beschreibung. Ist sie an, zeigt die Farbe den genauen Anteil der Trefferpunkte. Ist sie aus, kannst du außerdem jeder Schätzung unter „Einstellungen für Schätzungen“ eine eigene Farbe geben."
                 },
                 "deadColor": {
                     "name": "Farbe toter Token"

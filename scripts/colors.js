@@ -49,6 +49,36 @@ export function calculateGradient(gradient, mode, amount) {
 }
 
 /**
+ * The outline of a color.
+ * @param {string} color
+ * @param {object} style	The value of the "core.style" setting
+ * @returns {string}
+ */
+export function getOutline(color, style) {
+	return chroma(color)[style.outline === "brighten" ? "brighten" : "darken"](style.outlineIntensity).hex();
+}
+
+/**
+ * Whether estimates can have a color of their own. With a smooth gradient, the color shows the exact health instead.
+ * @param {object} style	The value of the "core.style" setting
+ * @returns {boolean}
+ */
+export const hasOwnColors = (style) => style.useColor && !style.smoothGradient;
+
+/**
+ * The position of an estimate's color, if there is one color per estimate of the default table. Tables with more or
+ * fewer estimates are spread over them.
+ * @param {number} index	The position of the estimate in its table
+ * @param {number} size		The number of estimates in the table
+ * @param {number} amount	The number of colors
+ * @returns {number}
+ */
+export function getStageColorIndex(index, size, amount) {
+	if (size === amount) return index;
+	return size > 1 ? Math.round((index / (size - 1)) * (amount - 1)) : amount - 1;
+}
+
+/**
  * Calculate all colors of a style. Only the style itself is saved.
  * @param {object} style	The value of the "core.style" setting
  * @param {number} stages	The number of estimates in the default table, used without a smooth gradient
@@ -58,9 +88,12 @@ export function calculateColors(style, stages) {
 	if (!style.useColor) {
 		return { colors: ["#FFFFFF"], outlines: ["#000000"], deadColor: "#FFFFFF", deadOutline: "#000000" };
 	}
-	const change = style.outline === "brighten" ? "brighten" : "darken";
-	const getOutline = (color) => chroma(color)[change](style.outlineIntensity).hex();
 	const colors = calculateGradient(style.gradient, style.mode, style.smoothGradient ? SMOOTH_STEPS : stages);
 	const deadColor = chroma.valid(style.deadColor) ? style.deadColor : "#990000";
-	return { colors, outlines: colors.map(getOutline), deadColor, deadOutline: getOutline(deadColor) };
+	return {
+		colors,
+		outlines: colors.map((color) => getOutline(color, style)),
+		deadColor,
+		deadOutline: getOutline(deadColor, style),
+	};
 }

@@ -62,6 +62,9 @@ other table.
 
 ### Style Settings (GM)
 
+With **Smooth Gradient**, the color shows the exact health. Without it, each estimate has one color: the one of the
+gradient, or your own, which you pick next to the text in the Estimation Settings.
+
 Choose the color gradient, outline, font, size and position. Estimates can scale with the grid, the token or the zoom.
 
 ### Single tokens

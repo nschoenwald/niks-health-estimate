@@ -63,6 +63,7 @@
                 "deleteTable": "Delete Table",
                 "actorTypes": "Actor Types",
                 "estimate": "Estimate",
+                "color": "Color",
                 "statusEffects": "Status Effects",
                 "conditionsHint": "The table applies to tokens which match everything set below. Within a list, one match is enough. If several tables apply, the last one wins.",
                 "prioDecrease": "Decrease Priority",
@@ -166,7 +167,7 @@
                 },
                 "smoothGradient": {
                     "name": "Smooth Gradient",
-                    "hint": "With this setting off the color will only change when the next description is reached, with it on it will reflect the health percentage."
+                    "hint": "With this setting off the color will only change when the next description is reached, with it on it will reflect the health percentage. With it off, you can also give each estimate its own color in the Estimation Settings."
                 },
                 "deadColor": {
                     "name": "Color of dead tokens"

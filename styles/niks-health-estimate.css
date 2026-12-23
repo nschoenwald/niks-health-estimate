@@ -33,6 +33,11 @@
         overflow: hidden auto;
     }
 
+    /* "Ignore Color" keeps the colors of the other table */
+    .tab:has(input[name$=".ignoreColor"]:checked) .color-cell {
+        display: none;
+    }
+
     .estimation-buttons {
         margin-bottom: 0.5em;
 
@@ -63,6 +68,14 @@
         th:first-of-type {
             padding-left: 3px;
             text-align: left;
+        }
+
+        .color-cell {
+            width: 9rem;
+        }
+
+        &.no-colors .color-cell {
+            display: none;
         }
 
         .add-cell,

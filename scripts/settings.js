@@ -105,7 +105,8 @@ export const registerSettings = function (manager) {
 		estimates: new ArrayField(
 			new SchemaField({
 				value: new NumberField({ required: true, min: 0, max: 100, nullable: false }),
-				label: new StringField({ required: true })
+				label: new StringField({ required: true }),
+				color: new StringField({ required: true, initial: "" }),
 			})
 		),
 		actorTypes: new SetField(new StringField({

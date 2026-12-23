@@ -1,5 +1,5 @@
 /* global chroma, Grapick */
-import { calculateColors } from "../colors.js";
+import { calculateColors, getOutline, hasOwnColors } from "../colors.js";
 import { MODULE_ID } from "../context.js";
 import { BaseSettingsForm } from "./base.js";
 
@@ -131,7 +131,8 @@ export default class StyleSettings extends BaseSettingsForm {
 	#colors;
 
 	#calculateColors() {
-		this.#colors = calculateColors({
+		const { estimates } = game.settings.get(MODULE_ID, "core.estimations")[0];
+		const style = {
 			useColor: true,
 			gradient: this.#getGradient(),
 			mode: this.#field("mode").value,
@@ -139,7 +140,14 @@ export default class StyleSettings extends BaseSettingsForm {
 			deadColor: this.#field("deadColor").value,
 			outline: this.#field("outline").value,
 			outlineIntensity: Number(this.#field("outlineIntensity").value),
-		}, game.settings.get(MODULE_ID, "core.estimations")[0].estimates.length);
+		};
+		this.#colors = calculateColors(style, estimates.length);
+		if (!hasOwnColors(style)) return;
+		for (const [i, { color }] of estimates.entries()) {
+			if (!color) continue;
+			this.#colors.colors[i] = color;
+			this.#colors.outlines[i] = getOutline(color, style);
+		}
 	}
 
 	#updateColors() {

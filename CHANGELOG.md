@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [14.2.0] - 2026-12-23
+
+### Added
+- **Your own color for each estimate:** turn off "Smooth Gradient" in the Style Settings, then pick the colors next to the texts in the Estimation Settings. Estimates without their own color keep the one of the gradient.
+
 ## [14.1.0] - 2026-12-23
 
 Requires Foundry 14.371 or newer.

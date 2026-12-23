@@ -1,9 +1,11 @@
+import { getOutline, getStageColorIndex, hasOwnColors } from "./colors.js";
 import { MODULE_ID } from "./context.js";
 
 /**
  * @typedef {Object} Estimate
  * @property {string} label
  * @property {number} value
+ * @property {string} [color]	Its own color, only used without a smooth gradient. Empty for the gradient's color.
  */
 
 /**
@@ -62,9 +64,9 @@ export class Estimator {
 		const fraction = this.getFraction(token);
 		if (!Number.isFinite(fraction)) return null;
 
-		const { estimate, index, size, isLowest } = this.getStage(token, fraction);
+		const { estimate, index, size, isLowest, ownColor } = this.getStage(token, fraction);
 		const isDead = this.isDead(token, isLowest);
-		const { colors, outlines, deadColor, deadOutline, deathStateName } = this.settings;
+		const { colors, outlines, deadColor, deadOutline, deathStateName, style } = this.settings;
 
 		const label = isDead ? deathStateName : estimate.label;
 		if (!label) return null;
@@ -73,10 +75,11 @@ export class Estimator {
 		if (isDead) return { desc, color: deadColor, stroke: deadOutline, hidden };
 
 		const colorIndex = this.getColorIndex(fraction, index, size);
+		const color = hasOwnColors(style) && ownColor ? ownColor : null;
 		const stroke = token.document.disposition === CONST.TOKEN_DISPOSITIONS.SECRET
 			? CONFIG.Canvas.dispositionColors.SECRET
-			: outlines[colorIndex];
-		return { desc, color: colors[colorIndex], stroke, hidden };
+			: color ? getOutline(color, style) : outlines[colorIndex];
+		return { desc, color: color ?? colors[colorIndex], stroke, hidden };
 	}
 
 	/**
@@ -92,8 +95,7 @@ export class Estimator {
 		const last = colors.length - 1;
 		if (!style.useColor) return 0;
 		if (style.smoothGradient) return Math.ceil(last * fraction);
-		if (size === colors.length) return index;
-		return size > 1 ? Math.round((index / (size - 1)) * last) : last;
+		return getStageColorIndex(index, size, colors.length);
 	}
 
 	/**
@@ -128,8 +130,9 @@ export class Estimator {
 	 * Returns the estimate, its index and the number of estimates in its table.
 	 * @param {Token} token
 	 * @param {number} fraction
-	 * @returns {{estimate: Estimate, index: number, size: number, isLowest: boolean}}	`isLowest`: the token has no health
-	 *	left and no table says anything else about that, e.g. "Dying" for a condition.
+	 * @returns {{estimate: Estimate, index: number, size: number, isLowest: boolean, ownColor: string}}
+	 *	`isLowest`: the token has no health left and no table says anything else about that, e.g. "Dying" for a condition.
+	 *	`ownColor`: the estimate's own color. Tables with "Ignore Color" keep the one of the other table.
 	 */
 	getStage(token, fraction) {
 		const { estimates, special } = this.getTables(token);
@@ -145,10 +148,12 @@ export class Estimator {
 		const isStage = (e) => e.value >= percent;
 		const specialEstimate = special?.find(isStage);
 		const estimate = specialEstimate ?? estimates.find(isStage) ?? { value: percent, label: "" };
-		const index = estimates.findIndex(isStage);
+		const found = estimates.findIndex(isStage);
+		const index = found === -1 ? Math.max(0, estimates.length - 1) : found;
 		return {
 			estimate,
-			index: index === -1 ? Math.max(0, estimates.length - 1) : index,
+			index,
+			ownColor: estimates[index]?.color ?? "",
 			size: estimates.length,
 			isLowest: fraction === 0 && (estimate.value === 0 || (!specialEstimate && estimates.length > 1)),
 		};

@@ -166,4 +166,23 @@ describe("tables", () => {
 		assert.equal(colors.length, 6);
 		assert.deepEqual([0, 1, 2].map((index) => estimator.getColorIndex(0.5, index, 3)), [0, 3, 5]);
 	});
+
+	test("can have own colors without a smooth gradient", () => {
+		const getColors = (style, statuses = []) => {
+			const estimator = createEstimator("test", { style });
+			const { estimations } = estimator.settings;
+			estimations[0].estimates[2].color = "#0000ff";
+			estimations.push(createTable({
+				ignoreColor: true, statusEffects: ["a"], estimates: [{ value: 100, label: "A", color: "#ffffff" }],
+			}));
+			const { color, stroke } = estimator.getEstimation(createToken({ system: hp(5), statuses }));
+			return [color, stroke];
+		};
+		const [color, outline] = getColors({ smoothGradient: false });
+		assert.equal(color, "#0000ff");
+		assert.notEqual(outline, "#0000ff");
+		assert.deepEqual(getColors({ smoothGradient: false }, ["a"]), [color, outline], "Ignore Color");
+		assert.notEqual(getColors({ smoothGradient: true })[0], "#0000ff");
+		assert.equal(getColors({ smoothGradient: false, useColor: false })[0], "#FFFFFF");
+	});
 });
